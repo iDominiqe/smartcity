@@ -25,6 +25,17 @@
       <div class="utility-links">
         <a href="city-demo.html" data-i18n="utilCityDemo">3D Solar Microgrid Demo</a>
         <a href="portal/" data-i18n="utilPortal">Client SCADA Portal</a>
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-set-theme="white" aria-pressed="false" data-i18n="themeWhite">White</button>
+          <button type="button" class="theme-btn active" data-set-theme="light" aria-pressed="true" data-i18n="themeLight">Light</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false">BG</button>
+          <button type="button" class="lang-btn" data-lang="ro" aria-pressed="false">RO</button>
+        </div>
       </div>
     </div>
   </div>
@@ -50,17 +61,6 @@
       <nav class="corp-nav" id="main-nav-list" aria-label="Main navigation"></nav>
 
       <div class="corp-header-actions">
-        <div class="theme-switcher" role="group" aria-label="Theme switcher">
-          <button type="button" class="theme-btn" data-set-theme="white" aria-pressed="false" data-i18n="themeWhite">White</button>
-          <button type="button" class="theme-btn active" data-set-theme="light" aria-pressed="true" data-i18n="themeLight">Light</button>
-          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
-        </div>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-          <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false">BG</button>
-          <button type="button" class="lang-btn" data-lang="ro" aria-pressed="false">RO</button>
-        </div>
         <a href="portal/" class="btn-portal-link" data-i18n="portalBtn">Client Portal</a>
         <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-expanded="false" aria-label="Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -119,7 +119,7 @@
           <div id="hero-twin-stage"></div>
           <div class="hero-media-caption">
             <span data-i18n="heroCaption">NEO® HUWART Commercial Photovoltaic Canopy — APER &amp; Huwart Law Compliant</span>
-            <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
               <a href="#page/neo-ombrieres-huwart" data-open-page="neo-ombrieres-huwart" data-i18n="heroCaptionLink">View APER Canopy Specs →</a>
               <a href="city-demo.html" data-i18n="utilCityDemo">3D Solar Microgrid Demo</a>
             </div>

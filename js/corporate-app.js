@@ -574,21 +574,23 @@ function initCorporateApp() {
     }
   });
 
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      i18n.setLanguage(btn.getAttribute('data-lang'));
+  document.addEventListener('click', (e) => {
+    const langBtn = e.target.closest('.lang-btn[data-lang]');
+    if (langBtn) {
+      i18n.setLanguage(langBtn.getAttribute('data-lang'));
       updateCalculator();
-    });
-  });
-
-  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applySiteTheme(btn.getAttribute('data-set-theme'));
-    });
+      return;
+    }
+    const themeBtn = e.target.closest('[data-set-theme]');
+    if (themeBtn) {
+      applySiteTheme(themeBtn.getAttribute('data-set-theme'));
+    }
   });
 
   i18n.onChange(() => {
     pagesRouter.renderMenus();
+    i18n.applyToDOM();
+    applySiteTheme(document.documentElement.getAttribute('data-theme') || 'light');
     if (heroTwinStage) {
       const currentScenario = heroTwinStage.querySelector('.twin-stage')?.dataset.activeScenario || 'solar';
       renderHeroDigitalTwin(heroTwinStage, i18n.lang, currentScenario);

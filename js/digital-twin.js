@@ -255,8 +255,23 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
         <span class="twin-status-pill ${isAlarm ? 'is-alarm' : 'is-ok'}">${escapeHtml(sc.statusBadge)}</span>
       </div>
 
+      <div class="twin-kpi-row">
+        <div class="twin-kpi-cell">
+          <span class="twin-callout-k">${escapeHtml(copy.calloutSolarTitle)}</span>
+          <strong class="tabular-nums">${escapeHtml(sc.solarKw)}</strong>
+        </div>
+        <div class="twin-kpi-cell">
+          <span class="twin-callout-k">${escapeHtml(copy.calloutBufferTitle)}</span>
+          <strong class="tabular-nums">${escapeHtml(sc.bufferVal)}</strong>
+        </div>
+        <div class="twin-kpi-cell ${isAlarm ? 'is-alarm' : ''}">
+          <span class="twin-callout-k">${escapeHtml(copy.calloutSecTitle)}</span>
+          <strong class="tabular-nums">${escapeHtml(sc.chargerVal)}</strong>
+        </div>
+      </div>
+
       <div class="twin-canvas-wrap">
-        <svg class="twin-svg" viewBox="0 0 640 340" role="img" aria-label="${escapeHtml(copy.headerTitle)}">
+        <svg class="twin-svg" viewBox="0 0 640 290" role="img" aria-label="${escapeHtml(copy.headerTitle)}">
           <defs>
             <pattern id="twinIsoGrid" width="24" height="24" patternUnits="userSpaceOnUse">
               <circle cx="1.5" cy="1.5" r="1" fill="currentColor" opacity="0.16" />
@@ -272,22 +287,22 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
           </defs>
 
           <!-- Architectural Dot Floor -->
-          <rect x="0" y="0" width="640" height="340" fill="url(#twinIsoGrid)" class="twin-grid-fill" />
+          <rect x="0" y="0" width="640" height="290" fill="url(#twinIsoGrid)" class="twin-grid-fill" />
 
           <!-- Isometric Floor Connecting Bus Traces -->
-          <path d="M 145 128 L 285 170 L 420 130" class="twin-trace-base" />
-          <path d="M 285 170 L 285 245 L 485 235" class="twin-trace-base" />
-          <path d="M 145 128 L 145 225 L 285 245" class="twin-trace-base" />
-          <path d="M 520 96 L 420 130" class="twin-trace-base" />
+          <path d="M 145 104 L 295 144 L 425 106" class="twin-trace-base" />
+          <path d="M 295 144 L 295 212 L 495 204" class="twin-trace-base" />
+          <path d="M 145 104 L 145 196 L 295 212" class="twin-trace-base" />
+          <path d="M 540 74 L 425 106" class="twin-trace-base" />
 
           <!-- Animated Energy Flows -->
-          <path d="M 145 128 L 285 170 L 420 130" class="twin-flow-primary" />
-          <path d="M 285 170 L 285 245 L 485 235" class="${isAlarm ? 'twin-flow-alert' : 'twin-flow-secondary'}" />
-          <path d="M 145 128 L 145 225 L 285 245" class="twin-flow-secondary" />
-          <path d="M 520 96 L 420 130" class="twin-flow-primary" />
+          <path d="M 145 104 L 295 144 L 425 106" class="twin-flow-primary" />
+          <path d="M 295 144 L 295 212 L 495 204" class="${isAlarm ? 'twin-flow-alert' : 'twin-flow-secondary'}" />
+          <path d="M 145 104 L 145 196 L 295 212" class="twin-flow-secondary" />
+          <path d="M 540 74 L 425 106" class="twin-flow-primary" />
 
           <!-- Node 1: APER Solar Canopy (Isometric Roof Array) -->
-          <g class="twin-node" transform="translate(65, 58)">
+          <g class="twin-node" transform="translate(65, 34)">
             <polygon points="80,8 158,36 80,68 2,36" fill="url(#twinSolarGrad)" stroke="#60a5fa" stroke-width="1.2" />
             <polygon points="2,36 80,68 80,82 2,50" class="twin-iso-side-a" />
             <polygon points="158,36 80,68 80,82 158,50" class="twin-iso-side-b" />
@@ -297,7 +312,7 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
           </g>
 
           <!-- Node 2: 100 kWh Na-ion Buffer Hub -->
-          <g class="twin-node" transform="translate(230, 126)">
+          <g class="twin-node" transform="translate(240, 102)">
             <polygon points="55,6 108,26 55,46 2,26" fill="url(#twinGreenGrad)" stroke="#34d399" stroke-width="1.2" />
             <polygon points="2,26 55,46 55,74 2,54" class="twin-iso-side-a" />
             <polygon points="108,26 55,46 55,74 108,54" class="twin-iso-side-b" />
@@ -307,7 +322,7 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
           </g>
 
           <!-- Node 3: SafeCharge X1 500V DC Armored Bay -->
-          <g class="twin-node" transform="translate(365, 86)">
+          <g class="twin-node" transform="translate(370, 62)">
             <polygon points="55,6 105,24 55,42 5,24" class="${isAlarm ? 'twin-iso-roof-alarm' : 'twin-iso-roof'}" />
             <polygon points="5,24 55,42 55,76 5,58" class="twin-iso-side-a" />
             <polygon points="105,24 55,42 55,76 105,58" class="twin-iso-side-b" />
@@ -316,7 +331,7 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
           </g>
 
           <!-- Node 4: Wind Hybrid Mast -->
-          <g class="twin-node" transform="translate(495, 36)">
+          <g class="twin-node" transform="translate(515, 16)">
             <polygon points="25,46 48,56 25,66 2,56" class="twin-iso-roof" />
             <line x1="25" y1="56" x2="25" y2="16" stroke="currentColor" stroke-width="2.4" opacity="0.6" />
             <circle cx="25" cy="16" r="4" class="twin-beacon-ok" />
@@ -325,29 +340,13 @@ function buildHeroTwinMarkup(copy, scenarioKey = 'solar') {
           </g>
 
           <!-- Node 5: NEO Clim Solar HVAC Facility -->
-          <g class="twin-node" transform="translate(425, 198)">
+          <g class="twin-node" transform="translate(435, 168)">
             <polygon points="60,6 118,28 60,50 2,28" class="twin-iso-roof" />
             <polygon points="2,28 60,50 60,72 2,50" class="twin-iso-side-a" />
             <polygon points="118,28 60,50 60,72 118,50" class="twin-iso-side-b" />
             <text x="60" y="90" text-anchor="middle" class="twin-node-label">${escapeHtml(copy.hvacLabel)}</text>
           </g>
         </svg>
-
-        <!-- Floating Frosted-Glass Telemetry Callouts (Navexa / Floware style) -->
-        <div class="twin-callout twin-callout-solar">
-          <span class="twin-callout-k">${escapeHtml(copy.calloutSolarTitle)}</span>
-          <strong class="tabular-nums">${escapeHtml(sc.solarKw)}</strong>
-        </div>
-
-        <div class="twin-callout twin-callout-buffer">
-          <span class="twin-callout-k">${escapeHtml(copy.calloutBufferTitle)}</span>
-          <strong class="tabular-nums">${escapeHtml(sc.bufferVal)}</strong>
-        </div>
-
-        <div class="twin-callout twin-callout-sec ${isAlarm ? 'is-alarm' : ''}">
-          <span class="twin-callout-k">${escapeHtml(copy.calloutSecTitle)}</span>
-          <strong class="tabular-nums">${escapeHtml(sc.chargerVal)}</strong>
-        </div>
       </div>
 
       <div class="twin-stage-bottom">

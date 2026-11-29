@@ -103,7 +103,7 @@ const CHECK_ICON_SVG =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
 export class PagesRouter {
-  constructor({ i18n, onNavigateHome, onCategoryTrigger, onOpenAcStudio, onOpenHomeStudio, onOpenParkingStudio, onOpenChargerStudio, onSubpageToggle }) {
+  constructor({ i18n, onNavigateHome, onCategoryTrigger, onOpenAcStudio, onOpenHomeStudio, onOpenParkingStudio, onOpenChargerStudio, onSubpageToggle, onOpenPageExternal }) {
     this.i18n = i18n;
     this.onNavigateHome = onNavigateHome;
     this.onCategoryTrigger = onCategoryTrigger;
@@ -112,6 +112,7 @@ export class PagesRouter {
     this.onOpenParkingStudio = onOpenParkingStudio;
     this.onOpenChargerStudio = onOpenChargerStudio;
     this.onSubpageToggle = onSubpageToggle;
+    this.onOpenPageExternal = onOpenPageExternal;
     this.activeSlug = null;
     this.activeBlogSlug = null;
     this.openDropdownId = null;
@@ -251,7 +252,33 @@ export class PagesRouter {
     }
 
     if (this.mobileDrawer) {
-      this.mobileDrawer.innerHTML = MENU_CATEGORIES.map((cat) => {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const activeLang = this.getLang();
+      const tWhite = (typeof this.i18n.get === 'function' && this.i18n.get('themeWhite')) || 'White';
+      const tLight = (typeof this.i18n.get === 'function' && this.i18n.get('themeLight')) || 'Light';
+      const tDark = (typeof this.i18n.get === 'function' && this.i18n.get('themeDark')) || 'Dark';
+      const controlsHtml = `
+        <div class="mobile-drawer-controls">
+          <div class="theme-switcher" role="group" aria-label="Theme switcher">
+            <button type="button" class="theme-btn${activeTheme === 'white' ? ' active' : ''}" data-set-theme="white" aria-pressed="${activeTheme === 'white'}" data-i18n="themeWhite">${escapeHtml(tWhite)}</button>
+            <button type="button" class="theme-btn${activeTheme === 'light' ? ' active' : ''}" data-set-theme="light" aria-pressed="${activeTheme === 'light'}" data-i18n="themeLight">${escapeHtml(tLight)}</button>
+            <button type="button" class="theme-btn${activeTheme === 'dark' ? ' active' : ''}" data-set-theme="dark" aria-pressed="${activeTheme === 'dark'}" data-i18n="themeDark">${escapeHtml(tDark)}</button>
+          </div>
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            ${['en', 'fr', 'bg', 'ro']
+              .map(
+                (l) =>
+                  `<button type="button" class="lang-btn${activeLang === l ? ' active' : ''}" data-lang="${l}" aria-pressed="${activeLang === l}">${l.toUpperCase()}</button>`
+              )
+              .join('')}
+          </div>
+          <a href="portal/" class="btn-portal-link" data-i18n="portalBtn">${escapeHtml(this.ui('ctaPortalBtn'))}</a>
+        </div>
+      `;
+
+      this.mobileDrawer.innerHTML =
+        controlsHtml +
+        MENU_CATEGORIES.map((cat) => {
         const badgeClass = cat.badgeVariant ? `nav-badge ${cat.badgeVariant}` : 'nav-badge';
         const badgeHtml = cat.badgeKey
           ? `<span class="${badgeClass}">${escapeHtml(this.ui(cat.badgeKey))}</span>`
@@ -374,6 +401,10 @@ export class PagesRouter {
   }
 
   async openPage(slug, pushHash = true) {
+    if (this.onOpenPageExternal) {
+      this.onOpenPageExternal(slug);
+      return;
+    }
     const page = await this.ensurePageLoaded(slug);
     if (!page) return;
 

@@ -60,9 +60,6 @@ function scheduleStudioModulePrefetch() {
 
 function initApp() {
   applyDemoTheme(localStorage.getItem('scl_theme') || localStorage.getItem('scl_portal_theme') || 'light');
-  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-    btn.addEventListener('click', () => applyDemoTheme(btn.getAttribute('data-set-theme')));
-  });
 
   setPreloaderProgress(20, 'WebGL Renderer Initializing…');
 
@@ -178,15 +175,21 @@ function initApp() {
   });
 
   // ---------------------------------------------------------------------------
-  // 4. LANGUAGE SWITCHER & DYNAMIC CONTROL BAR
+  // 4. LANGUAGE SWITCHER, THEME SWITCHER & DYNAMIC CONTROL BAR
   // ---------------------------------------------------------------------------
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lang = btn.getAttribute('data-lang');
+  document.addEventListener('click', (e) => {
+    const langBtn = e.target.closest('.lang-btn[data-lang]');
+    if (langBtn) {
+      const lang = langBtn.getAttribute('data-lang');
       i18n.setLanguage(lang);
       updateControlLabels();
       updateCalculator();
-    });
+      return;
+    }
+    const themeBtn = e.target.closest('[data-set-theme]');
+    if (themeBtn) {
+      applyDemoTheme(themeBtn.getAttribute('data-set-theme'));
+    }
   });
 
   const btnStoryMode = document.getElementById('btn-mode-story');
@@ -482,6 +485,9 @@ function initApp() {
     onOpenHomeStudio: () => openHomeStudio(),
     onOpenParkingStudio: () => openParkingStudio(),
     onOpenChargerStudio: () => openChargerStudio(),
+    onOpenPageExternal: (slug) => {
+      window.location.href = 'index.html#page/' + encodeURIComponent(slug);
+    },
     onSubpageToggle: (isOpen) => {
       if (isOpen) {
         renderer.render(scene, camera);
@@ -546,6 +552,8 @@ function initApp() {
 
   i18n.onChange(() => {
     pagesRouter.renderMenus();
+    i18n.applyToDOM();
+    applyDemoTheme(document.documentElement.getAttribute('data-theme') || 'light');
     if (pagesRouter.activeSlug) {
       pagesRouter.renderSubpage(pagesRouter.activeSlug);
     }

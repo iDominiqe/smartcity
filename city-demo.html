@@ -73,13 +73,6 @@
       <nav class="main-nav" id="main-nav-list" aria-label="Main navigation"></nav>
 
       <div class="header-actions">
-        <a href="index.html" class="lang-btn" style="text-decoration:none;padding:5px 10px;border:1px solid var(--glass-border);">← Smart-City-Led.com</a>
-        <a href="portal/" class="lang-btn" style="text-decoration:none;padding:5px 10px;border:1px solid var(--accent-cyan);color:var(--accent-cyan);">Portal</a>
-        <div class="theme-switcher" role="group" aria-label="Theme switcher">
-          <button type="button" class="theme-btn" data-set-theme="white" aria-pressed="false">White</button>
-          <button type="button" class="theme-btn active" data-set-theme="light" aria-pressed="true">Light</button>
-          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Dark</button>
-        </div>
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
@@ -95,25 +88,36 @@
     <div id="mobile-menu-drawer" class="mobile-menu-drawer" hidden></div>
 
     <div class="hud-bar" aria-live="polite">
-      <div class="hud-item">
-        <span class="hud-dot amber"></span>
-        <span class="hud-label" data-i18n="hudTimeLabel">Simulation Time</span>
-        <span class="hud-val" id="hud-time">12:30</span>
+      <div class="hud-telemetry">
+        <div class="hud-item">
+          <span class="hud-dot amber"></span>
+          <span class="hud-label" data-i18n="hudTimeLabel">Simulation Time</span>
+          <span class="hud-val" id="hud-time">12:30</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-dot cyan"></span>
+          <span class="hud-label" data-i18n="hudSolarLabel">Solar Output</span>
+          <span class="hud-val" id="hud-solar">485 kW</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-dot"></span>
+          <span class="hud-label" data-i18n="hudEvLabel">EV Battery</span>
+          <span class="hud-val" id="hud-ev">42%</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-dot cyan"></span>
+          <span class="hud-label" data-i18n="hudGridLabel">Grid Mode</span>
+          <span class="hud-val" id="hud-grid">Solar Peak → City</span>
+        </div>
       </div>
-      <div class="hud-item">
-        <span class="hud-dot cyan"></span>
-        <span class="hud-label" data-i18n="hudSolarLabel">Solar Output</span>
-        <span class="hud-val" id="hud-solar">485 kW</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-dot"></span>
-        <span class="hud-label" data-i18n="hudEvLabel">EV Battery</span>
-        <span class="hud-val" id="hud-ev">42%</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-dot cyan"></span>
-        <span class="hud-label" data-i18n="hudGridLabel">Grid Mode</span>
-        <span class="hud-val" id="hud-grid">Solar Peak → City</span>
+      <div class="hud-actions">
+        <a href="index.html" class="lang-btn" style="text-decoration:none;padding:5px 10px;border:1px solid var(--glass-border);">← Smart-City-Led.com</a>
+        <a href="portal/" class="lang-btn" style="text-decoration:none;padding:5px 10px;border:1px solid var(--accent-cyan);color:var(--accent-cyan);">Portal</a>
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-set-theme="white" aria-pressed="false">White</button>
+          <button type="button" class="theme-btn active" data-set-theme="light" aria-pressed="true">Light</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Dark</button>
+        </div>
       </div>
     </div>
   </header>

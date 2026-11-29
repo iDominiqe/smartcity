@@ -1,9 +1,13 @@
 ﻿:root,
 [data-theme='dark'] {
   --bg-deep: #0c1017;
-  --glass-bg: rgba(14, 18, 27, 0.78);
-  --glass-bg-strong: rgba(12, 16, 23, 0.9);
-  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(14, 18, 27, 0.84);
+  --glass-bg-strong: rgba(14, 18, 27, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --dropdown-bg: #151c28;
+  --ctrl-bg: rgba(15, 23, 42, 0.68);
+  --fade-mid: rgba(12, 16, 23, 0.86);
+  --fade-solid: rgba(12, 16, 23, 0.95);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -18,9 +22,13 @@
 [data-theme='light'],
 [data-theme='white'] {
   --bg-deep: #eef2f7;
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
   --glass-border: rgba(15, 23, 42, 0.12);
+  --dropdown-bg: #ffffff;
+  --ctrl-bg: rgba(15, 23, 42, 0.07);
+  --fade-mid: rgba(238, 242, 247, 0.88);
+  --fade-solid: rgba(238, 242, 247, 0.96);
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
@@ -31,7 +39,9 @@
 
 [data-theme='white'] {
   --bg-deep: #f6f8fc;
-  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --fade-mid: rgba(246, 248, 252, 0.9);
+  --fade-solid: rgba(246, 248, 252, 0.97);
   --accent-cyan: #2563eb;
 }
 
@@ -43,6 +53,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -51,7 +62,7 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-deep);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.55;
 }
 
@@ -209,18 +220,33 @@ body.orbit-active .story-track {
   position: relative;
   z-index: 1;
   pointer-events: auto;
-  align-self: flex-start;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
   padding: 8px 16px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.hud-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .hud-item {
@@ -288,8 +314,8 @@ body.orbit-active .story-track {
 }
 
 .ctrl-btn {
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--glass-border);
+  background: var(--ctrl-bg);
   color: var(--text-secondary);
   font-size: 0.78rem;
   font-weight: 600;
@@ -305,7 +331,7 @@ body.orbit-active .story-track {
 }
 
 .ctrl-btn.active {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(16, 185, 129, 0.28));
+  background: var(--accent-cyan);
   border-color: var(--accent-cyan);
   color: #ffffff;
 }
@@ -450,7 +476,7 @@ body.orbit-active .story-track {
   font-size: clamp(1.28rem, 2.05vw, 1.72rem);
   line-height: 1.22;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .story-card p {
@@ -538,13 +564,13 @@ body.orbit-active .story-track {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
-  color: #041220;
+  background: var(--accent-cyan);
+  color: #ffffff;
 }
 
 .btn-secondary {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
   color: var(--text-primary);
 }
 
@@ -560,9 +586,9 @@ body.orbit-active .story-track {
   z-index: 15;
   background: linear-gradient(
     to bottom,
-    rgba(6, 11, 23, 0) 0%,
-    rgba(6, 11, 23, 0.88) 12%,
-    rgba(6, 11, 23, 0.96) 28%,
+    rgba(0, 0, 0, 0) 0%,
+    var(--fade-mid) 12%,
+    var(--fade-solid) 28%,
     var(--bg-deep) 100%
   );
   padding: 90px 24px 60px;
@@ -593,13 +619,13 @@ body.orbit-active .story-track {
 /* Calculator Grid */
 .calc-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 24px;
   padding: 28px;
   background: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.14);
 }
 
 .calc-inputs {
@@ -633,22 +659,22 @@ body.orbit-active .story-track {
   width: 100%;
   padding: 11px 14px;
   border-radius: var(--radius-md);
-  background: #0f172a;
+  background: var(--glass-bg-strong);
   color: var(--text-primary);
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid var(--glass-border);
   font-size: 0.9rem;
 }
 
 .calc-outputs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .calc-card {
   padding: 18px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -679,7 +705,7 @@ body.orbit-active .story-track {
 /* Solutions Grid */
 .solutions-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -812,10 +838,16 @@ body.orbit-active .story-track {
   .mobile-menu-btn { padding: 5px 9px; font-size: 0.95rem; flex-shrink: 0; }
   .hud-bar {
     width: 100%;
+    padding: 6px 10px;
+  }
+  .hud-telemetry {
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px 10px;
-    padding: 6px 10px;
+  }
+  .hud-actions {
+    display: none;
   }
   .hud-item {
     gap: 6px;
@@ -1031,7 +1063,7 @@ body.orbit-active .story-track {
 }
 
 @media (max-width: 760px) {
-  .header-actions .theme-switcher {
+  .hud-actions {
     display: none;
   }
 }
