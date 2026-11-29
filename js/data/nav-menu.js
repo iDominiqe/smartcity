@@ -5,7 +5,7 @@
 
 export const PAGE_UI_LABELS = {
   en: {
-    backToHome3d: '← Back to 3D Smart City',
+    backToHome3d: '← Back to Smart-City-Led.com',
     menuToggle: 'Menu',
     newBadge: 'NEW!',
     protoBadge: 'R&D',
@@ -47,19 +47,19 @@ export const PAGE_UI_LABELS = {
     campRevNet: 'Estimated Campsite Margin (40%)',
     openAcStudioBannerTitle: '360° Interactive 3D Air Conditioner & Thermal Simulator',
     openAcStudioBannerDesc: 'Rotate the TCL MZ / NEO Clim® unit 360°, inspect rear exhaust & filters, and simulate live Cooling vs. Heating airflow.',
-    openAcStudioBannerBtn: '🧊 Launch 3D AC Studio',
+    openAcStudioBannerBtn: 'Launch 3D AC Studio',
     openHomeStudioBannerTitle: '360° 3D Smart Solar Home — Inverter, 20 kWh Battery & Grid Simulator',
     openHomeStudioBannerDesc: 'Inspect how rooftop PV panels power the house by day, or switch to evening Battery / Utility Grid backup.',
-    openHomeStudioBannerBtn: '🏠 Launch 3D Home Studio',
+    openHomeStudioBannerBtn: 'Launch 3D Home Studio',
     openParkingStudioBannerTitle: '360° 3D Eco-Supermarket & NEO® HUWART Solar + Vegetated Parking',
     openParkingStudioBannerDesc: 'Explore the supermarket exterior, EV solar charging canopy, vegetated bio-parking with trees & flower beds, and side field with solar array & wind turbine.',
-    openParkingStudioBannerBtn: '🛒 Launch 3D Parking Studio',
+    openParkingStudioBannerBtn: 'Launch 3D Parking Studio',
     openChargerStudioBannerTitle: '360° 3D Anti-Theft 500V EV Charger + 100 kWh Na-ion Battery',
     openChargerStudioBannerDesc: 'Unlock the PIN/QR armored glass copper-protection door, inspect the internal 100 kWh Na-ion storage, and switch Day Solar/Wind vs. Night Na-ion/Grid charging.',
-    openChargerStudioBannerBtn: '🔌 Launch 3D EV Charger'
+    openChargerStudioBannerBtn: 'Launch 3D EV Charger'
   },
   fr: {
-    backToHome3d: '← Retour à la Ville 3D',
+    backToHome3d: '← Retour à Smart-City-Led.com',
     menuToggle: 'Menu',
     newBadge: 'Nouveau!',
     protoBadge: 'R&D',
@@ -101,19 +101,19 @@ export const PAGE_UI_LABELS = {
     campRevNet: 'Marge estimée camping (40 %)',
     openAcStudioBannerTitle: 'Simulateur 3D 360° Climatiseur Mobile & Flux Froid / Chaud',
     openAcStudioBannerDesc: 'Faites pivoter le modèle TCL MZ / NEO Clim® à 360°, inspectez ses filtres arrière et animez les flux de refroidissement et chauffage.',
-    openAcStudioBannerBtn: '🧊 Ouvrir le Studio 3D',
+    openAcStudioBannerBtn: 'Ouvrir le Studio 3D',
     openHomeStudioBannerTitle: 'Maison Solaire 3D 360° — Onduleur, Batterie 20 kWh & Réseau',
     openHomeStudioBannerDesc: 'Observez l’alimentation solaire de jour, puis basculez sur la batterie nocturne ou le réseau public en soirée.',
-    openHomeStudioBannerBtn: '🏠 Ouvrir le Studio Maison 3D',
+    openHomeStudioBannerBtn: 'Ouvrir le Studio Maison 3D',
     openParkingStudioBannerTitle: 'Supermarché & Parking Solaire / Végétalisé NEO® HUWART 3D 360°',
     openParkingStudioBannerDesc: 'Explorez l’extérieur du supermarché, l’ombrière solaire VE, le parking arboré et fleuri (65 % bio) et le champ annexe avec panneaux et éolienne.',
-    openParkingStudioBannerBtn: '🛒 Ouvrir le Studio Parking 3D',
+    openParkingStudioBannerBtn: 'Ouvrir le Studio Parking 3D',
     openChargerStudioBannerTitle: 'Borne Rapide 500V Anti-Vol Cuivre + Batterie Na-ion 100 kWh 3D 360°',
     openChargerStudioBannerDesc: 'Déverrouillez la porte vitrée PIN/QR protégeant le câble cuivre, explorez le stockage Sodium-Ion 100 kWh et basculez Jour (Solaire/Éolien) / Nuit (Na-ion/Réseau).',
-    openChargerStudioBannerBtn: '🔌 Ouvrir le Studio Borne 3D'
+    openChargerStudioBannerBtn: 'Ouvrir le Studio Borne 3D'
   },
   bg: {
-    backToHome3d: '← Обратно към 3D Града',
+    backToHome3d: '← Обратно към Smart-City-Led.com',
     menuToggle: 'Меню',
     newBadge: 'Ново!',
     protoBadge: 'ПРОТО',
@@ -155,19 +155,19 @@ export const PAGE_UI_LABELS = {
     campRevNet: 'Очаквана печалба за къмпинга (40%)',
     openAcStudioBannerTitle: '360° Интерактивен 3D Климатик и Термо Симулатор',
     openAcStudioBannerDesc: 'Завъртете модела на 360°, разгледайте задните филтри и вижте анимация на охлаждане и отопление в реално време.',
-    openAcStudioBannerBtn: '🧊 Отвори 3D Студио',
+    openAcStudioBannerBtn: 'Отвори 3D Студио',
     openHomeStudioBannerTitle: '360° 3D Умен Соларен Дом — Инвертор, Батерия 20 kWh и Мрежа',
     openHomeStudioBannerDesc: 'Вижте как слънцето захранва дома през деня, а вечер превключете към батерията или електромрежата.',
-    openHomeStudioBannerBtn: '🏠 Отвори 3D Дом',
+    openHomeStudioBannerBtn: 'Отвори 3D Дом',
     openParkingStudioBannerTitle: '360° 3D Еко-Супермаркет, Соларен / Зелен Паркинг и Ветрогенератор',
     openParkingStudioBannerDesc: 'Разгледайте супермаркета, соларния навес за зареждане на ЕМ, озеленения паркинг с дървета и цветя и полето със солари и вятърна турбина.',
-    openParkingStudioBannerBtn: '🛒 Отвори 3D Паркинг Студио',
+    openParkingStudioBannerBtn: 'Отвори 3D Паркинг Студио',
     openChargerStudioBannerTitle: '360° 3D Зарядна Станция 500V с PIN/QR Врата и 100 kWh Na-ion Батерия',
     openChargerStudioBannerDesc: 'Отключете защитната врата против кражба на мед, разгледайте вътрешната 100 kWh Na-ion батерия и превключвайте Ден (Солар/Вятър) и Нощ (Na-ion/Мрежа).',
-    openChargerStudioBannerBtn: '🔌 Отвори 3D Зарядна Станция'
+    openChargerStudioBannerBtn: 'Отвори 3D Зарядна Станция'
   },
   ro: {
-    backToHome3d: '← Înapoi la Orașul 3D',
+    backToHome3d: '← Înapoi la Smart-City-Led.com',
     menuToggle: 'Meniu',
     newBadge: 'Nou!',
     protoBadge: 'DEV',
@@ -209,16 +209,16 @@ export const PAGE_UI_LABELS = {
     campRevNet: 'Marjă estimată camping (40%)',
     openAcStudioBannerTitle: 'Simulator 3D 360° Aer Condiționat & Flux Rece / Cald',
     openAcStudioBannerDesc: 'Rotiți unitatea la 360°, inspectați filtrele din spate și testați live animația de răcire și încălzire.',
-    openAcStudioBannerBtn: '🧊 Deschide Studioul 3D',
+    openAcStudioBannerBtn: 'Deschide Studioul 3D',
     openHomeStudioBannerTitle: 'Casă Solară 3D 360° — Invertor, Baterie 20 kWh & Rețea',
     openHomeStudioBannerDesc: 'Vizualizați alimentarea solară ziua și comutați pe baterie nocturnă sau rețea electrică seara.',
-    openHomeStudioBannerBtn: '🏠 Deschide Studioul Casă 3D',
+    openHomeStudioBannerBtn: 'Deschide Studioul Casă 3D',
     openParkingStudioBannerTitle: 'Supermarket Eco & Parcare Solară / Vegetală NEO® HUWART 3D 360°',
     openParkingStudioBannerDesc: 'Explorați exteriorul supermarketului, copertina solară EV, parcarea verde cu arbori și flori și câmpul adiacent cu panouri și turbină eoliană.',
-    openParkingStudioBannerBtn: '🛒 Deschide Studioul Parcare 3D',
+    openParkingStudioBannerBtn: 'Deschide Studioul Parcare 3D',
     openChargerStudioBannerTitle: 'Stație Rapidă EV 500V Anti-Furt Cupru + Baterie Na-ion 100 kWh 3D 360°',
     openChargerStudioBannerDesc: 'Deblocați ușa din sticlă PIN/QR ce protejează cablul, inspectați bateria Na-ion de 100 kWh și comutați Zi (Solar/Eolian) / Noapte (Na-ion/Rețea).',
-    openChargerStudioBannerBtn: '🔌 Deschide Studioul Stație 3D'
+    openChargerStudioBannerBtn: 'Deschide Studioul Stație 3D'
   }
 };
 
@@ -226,25 +226,22 @@ export const MENU_CATEGORIES = [
   {
     id: 'home',
     kind: 'home',
-    label: { en: 'Home 3D', fr: 'Accueil', bg: 'Начало 3D', ro: 'Acasă 3D' },
+    label: { en: 'Overview', fr: 'Accueil', bg: 'Начало', ro: 'Acasă' },
     items: [
       {
         type: 'home-studio',
         target: 'home-studio',
         highlight: true,
         label: {
-          en: '🏠 3D Smart Solar Home Studio (Day / Battery / Grid)',
-          fr: '🏠 Studio 3D Maison Solaire (Jour / Batterie / Réseau)',
-          bg: '🏠 3D Умен Соларен Дом (Ден / Батерия / Мрежа)',
-          ro: '🏠 Studio 3D Casă Solară (Zi / Baterie / Rețea)'
+          en: 'Smart Solar Home Architecture (Day / Battery / Grid)',
+          fr: 'Architecture Maison Solaire (Jour / Batterie / Réseau)',
+          bg: 'Архитектура Соларен Дом (Ден / Батерия / Мрежа)',
+          ro: 'Arhitectură Casă Solară (Zi / Baterie / Rețea)'
         }
       },
-      { type: 'stage', target: 'stage-1', label: { en: 'Stage 1: 3D Solar Mini-City', fr: 'Étape 1 : Mini-Ville Solaire 3D', bg: 'Етап 1: 3D Соларен Мини Град', ro: 'Etapa 1: Mini-Oraș Solar 3D' } },
-      { type: 'stage', target: 'stage-2', label: { en: 'Stage 2: Solar EV Charging', fr: 'Étape 2 : Station Recharge VE', bg: 'Етап 2: Соларна Зарядна Станция', ro: 'Etapa 2: Stație Încărcare EV' } },
-      { type: 'stage', target: 'stage-3', label: { en: 'Stage 3: Evening Smart Home', fr: 'Étape 3 : Maison du Soir', bg: 'Етап 3: Вечерен Умен Дом', ro: 'Etapa 3: Casă Inteligentă Seara' } },
-      { type: 'stage', target: 'stage-4', label: { en: 'Stage 4: NEO Clim® Store', fr: 'Étape 4 : Boutique NEO Clim®', bg: 'Етап 4: Магазин NEO Clim®', ro: 'Etapa 4: Magazin NEO Clim®' } },
+      { type: 'link', href: 'city-demo.html', label: { en: 'Interactive 3D Solar Microgrid Demo', fr: 'Démonstration 3D Micro-Réseau Solaire', bg: 'Интерактивна 3D Демонстрация Соларен Град', ro: 'Demonstrație 3D Micro-Rețea Solară' } },
       { type: 'anchor', target: '#calculator', label: { en: 'Solar & LED ROI Calculator', fr: 'Calculateur Solaire & LED', bg: 'Соларен и LED Калкулатор', ro: 'Calculator Solar & LED' } },
-      { type: 'anchor', target: '#solutions', label: { en: 'Smart City Architecture', fr: 'Architecture Smart City', bg: 'Смарт Сити Архитектура', ro: 'Arhitectură Smart City' } }
+      { type: 'anchor', target: '#solutions', label: { en: 'Smart City Engineering', fr: 'Ingénierie Smart City', bg: 'Смарт Сити Инженеринг', ro: 'Inginerie Smart City' } }
     ]
   },
   {
@@ -253,14 +250,24 @@ export const MENU_CATEGORIES = [
     label: { en: 'Solar Solutions', fr: 'Solutions Solaires', bg: 'Соларни Решения', ro: 'Soluții Solare' },
     items: [
       {
-        type: 'parking-studio',
-        target: 'parking-studio',
+        type: 'link',
+        href: 'city-demo.html',
         highlight: true,
         label: {
-          en: '🛒 3D Supermarket & HUWART Eco-Parking',
-          fr: '🛒 Studio 3D Supermarché & Parking HUWART',
-          bg: '🛒 3D Супермаркет и Еко-Паркинг HUWART',
-          ro: '🛒 Studio 3D Supermarket & Parcare HUWART'
+          en: 'Interactive 3D Solar Microgrid Demo',
+          fr: 'Démonstration 3D Micro-Réseau Solaire',
+          bg: 'Интерактивна 3D Демонстрация Соларен Град',
+          ro: 'Demonstrație 3D Micro-Rețea Solară'
+        }
+      },
+      {
+        type: 'parking-studio',
+        target: 'parking-studio',
+        label: {
+          en: 'Commercial Supermarket & HUWART Eco-Parking',
+          fr: 'Supermarché & Parking Solaire HUWART',
+          bg: 'Търговски Еко-Паркинг HUWART',
+          ro: 'Supermarket & Parcare Solară HUWART'
         }
       },
       { type: 'page', slug: 'neo-ombrieres-huwart', label: { en: 'NEO® HUWART Canopy (APER Law)', fr: 'Neo Ombrières HUWART', bg: 'Neo Сенници HUWART (APER)', ro: 'Copertine NEO® HUWART (APER)' } },
@@ -285,21 +292,10 @@ export const MENU_CATEGORIES = [
         target: 'ac-studio',
         highlight: true,
         label: {
-          en: '🧊 3D Interactive AC Studio (Cool / Heat)',
-          fr: '🧊 Studio 3D Interactif Clim MZ (Froid / Chaud)',
-          bg: '🧊 3D Интерактивен Климатик (Студ / Топло)',
-          ro: '🧊 Studio 3D Interactiv AC (Rece / Cald)'
-        }
-      },
-      {
-        type: 'clim-drive',
-        target: 'stage-4',
-        highlight: true,
-        label: {
-          en: '🎬 3D Drive: Home → Smart-City-Led.com Store',
-          fr: '🎬 Anim. 3D : Maison → Boutique Smart-City-Led.com',
-          bg: '🎬 3D Път: Дом → Магазин Smart-City-Led.com',
-          ro: '🎬 Animație 3D: Casă → Magazin Smart-City-Led.com'
+          en: 'NEO Clim® MZ Technical Viewer (Cool / Heat)',
+          fr: 'Visualiseur Technique Clim MZ (Froid / Chaud)',
+          bg: 'Технически Преглед Clim MZ (Студ / Топло)',
+          ro: 'Vizualizator Tehnic Clim MZ (Rece / Cald)'
         }
       },
       { type: 'page', slug: 'neo-clim-location', label: { en: 'NEO Clim Rental', fr: 'Neo Clim Location', bg: 'Neo Климатици под Наем', ro: 'Închiriere NEO Clim' } },
@@ -319,10 +315,10 @@ export const MENU_CATEGORIES = [
         target: 'charger-studio',
         highlight: true,
         label: {
-          en: '🔌 3D Anti-Theft EV Charger (500V / 100 kWh Na-ion)',
-          fr: '🔌 Studio 3D Borne Anti-Vol (500V / 100 kWh Na-ion)',
-          bg: '🔌 3D Зарядна Станция PIN/QR (500V / 100 kWh Na-ion)',
-          ro: '🔌 Studio 3D Stație Anti-Furt (500V / 100 kWh Na-ion)'
+          en: 'SafeCharge X1 — 500V DC & 100 kWh Na-ion Specs',
+          fr: 'SafeCharge X1 — Borne 500V & Batterie Na-ion 100 kWh',
+          bg: 'SafeCharge X1 — Станция 500V & 100 kWh Na-ion',
+          ro: 'SafeCharge X1 — Stație 500V & Baterie Na-ion 100 kWh'
         }
       },
       { type: 'page', slug: 'ombriere-aper-recharge-dc', label: { en: 'APER Solar Canopy 80 kW DC', fr: 'Ombrière APER Recharge DC', bg: 'Соларен Навес APER 80 kW DC', ro: 'Copertină APER Încărcare DC' } },
@@ -334,21 +330,21 @@ export const MENU_CATEGORIES = [
     kind: 'category',
     badgeKey: 'protoBadge',
     badgeVariant: 'proto',
-    label: { en: 'Prototypes', fr: 'Prototypes', bg: 'Прототипи', ro: 'Prototipuri' },
+    label: { en: 'R&D Engineering', fr: 'Ingénierie R&D', bg: 'Инженеринг R&D', ro: 'Inginerie R&D' },
     items: [
       {
         type: 'charger-studio',
         target: 'charger-studio',
         highlight: true,
         label: {
-          en: '🔌 NEO® SafeCharge X1 — 60 kW + 100 kWh Na-ion (3D)',
-          fr: '🔌 NEO® SafeCharge X1 — 60 kW + Na-ion 100 kWh (3D)',
-          bg: '🔌 NEO® SafeCharge X1 — 60 kW + 100 kWh Na-ion (3D)',
-          ro: '🔌 NEO® SafeCharge X1 — 60 kW + Na-ion 100 kWh (3D)'
+          en: 'NEO® SafeCharge X1 — 60 kW + 100 kWh Na-ion',
+          fr: 'NEO® SafeCharge X1 — 60 kW + Na-ion 100 kWh',
+          bg: 'NEO® SafeCharge X1 — 60 kW + 100 kWh Na-ion',
+          ro: 'NEO® SafeCharge X1 — 60 kW + Na-ion 100 kWh'
         }
       },
-      { type: 'page', slug: 'recharge-intelligente', label: { en: '🧪 Na-ion 100 kWh & RSO Retrofit Kit', fr: '🧪 Stockage Na-ion 100 kWh & Kit RSO', bg: '🧪 100 kWh Na-ion и RSO Ретрофит', ro: '🧪 Stocare Na-ion 100 kWh & Kit RSO' } },
-      { type: 'page', slug: 'ombriere-aper-recharge-dc', label: { en: '☀️ APER Solar Canopy 80 kW DC', fr: '☀️ Ombrière APER Recharge DC 80 kW', bg: '☀️ Соларен Навес APER 80 kW DC', ro: '☀️ Copertină APER Încărcare DC 80 kW' } }
+      { type: 'page', slug: 'recharge-intelligente', label: { en: 'Na-ion 100 kWh & RSO Retrofit Kit', fr: 'Stockage Na-ion 100 kWh & Kit RSO', bg: '100 kWh Na-ion и RSO Ретрофит', ro: 'Stocare Na-ion 100 kWh & Kit RSO' } },
+      { type: 'page', slug: 'ombriere-aper-recharge-dc', label: { en: 'APER Solar Canopy 80 kW DC', fr: 'Ombrière APER Recharge DC 80 kW', bg: 'Соларен Навес APER 80 kW DC', ro: 'Copertină APER Încărcare DC 80 kW' } }
     ]
   },
   {

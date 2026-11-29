@@ -1,5 +1,6 @@
 import { ApiClient } from './api-client.js';
 import { createI18n, SUPPORTED_LANGS } from './i18n.js';
+import { icon } from './icons.js';
 import {
   ASSET_ICONS,
   esc,
@@ -13,7 +14,7 @@ const api = new ApiClient();
 
 const state = {
   user: null,
-  theme: localStorage.getItem('scl_portal_theme') || 'dark',
+  theme: localStorage.getItem('scl_portal_theme') || 'light',
   route: 'dashboard', // 'dashboard' | 'station' | 'locations' | 'alerts' | 'users'
   selectedStationId: null,
   assetFilter: 'ALL',
@@ -51,7 +52,7 @@ function openModal(title, bodyHtml, onMount) {
       <div class="modal-card" role="dialog" aria-modal="true">
         <div class="panel-head" style="margin-bottom:14px;">
           <h3>${esc(title)}</h3>
-          <button type="button" class="btn-secondary btn-sm" id="modal-close-btn">✕</button>
+          <button type="button" class="btn-secondary btn-sm" id="modal-close-btn" aria-label="Close">&times;</button>
         </div>
         <div id="modal-body">${bodyHtml}</div>
       </div>
@@ -106,7 +107,7 @@ function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
     <section class="login-screen">
       <div class="login-card">
         <div class="login-brand">
-          <div class="brand-badge-icon">⚡</div>
+          <div class="brand-badge-icon">${icon('logo', 20)}</div>
           <div>
             <h1>${esc(t('brandName'))}</h1>
             <p>${esc(t('brandSub'))}</p>
@@ -116,7 +117,7 @@ function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
         <div class="login-toolbar">
           ${renderLangPills(i18n.lang)}
           <button type="button" class="btn-secondary btn-sm" id="btn-toggle-theme">
-            ${state.theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+            ${state.theme === 'dark' ? `${icon('sun', 14)} Light` : `${icon('moon', 14)} Dark`}
           </button>
         </div>
 
@@ -245,10 +246,10 @@ function renderApp() {
   const openAlertsCount = state.alerts.filter((a) => a.status !== 'RESOLVED').length;
 
   const navItems = [
-    { id: 'dashboard', icon: '📡', label: t('navDashboard') },
-    { id: 'locations', icon: '📍', label: t('navLocations') },
-    { id: 'alerts', icon: '🚨', label: t('navAlerts'), badge: openAlertsCount },
-    ...(isAdmin ? [{ id: 'users', icon: '👥', label: t('navAdminUsers') }] : [])
+    { id: 'dashboard', icon: icon('dashboard', 16), label: t('navDashboard') },
+    { id: 'locations', icon: icon('mapPin', 16), label: t('navLocations') },
+    { id: 'alerts', icon: icon('shieldAlert', 16), label: t('navAlerts'), badge: openAlertsCount },
+    ...(isAdmin ? [{ id: 'users', icon: icon('users', 16), label: t('navAdminUsers') }] : [])
   ];
 
   root.innerHTML = `
@@ -256,7 +257,7 @@ function renderApp() {
       <aside class="sidebar">
         <div class="sidebar-top">
           <div class="login-brand" style="margin-bottom:0;">
-            <div class="brand-badge-icon">⚡</div>
+            <div class="brand-badge-icon">${icon('logo', 20)}</div>
             <div>
               <h1 style="font-size:1rem;">${esc(t('brandName'))}</h1>
               <p style="font-size:0.65rem;">${esc(t('brandSub'))}</p>
@@ -290,13 +291,13 @@ function renderApp() {
         <header class="topbar">
           <div class="topbar-title-group">
             <h2>${esc(navItems.find((n) => n.id === state.route)?.label || t('navDashboard'))}</h2>
-            <p>${api.mode === 'demo' ? `🧪 ${esc(t('demoModeBadge'))}` : `API: ${esc(api.apiBase)}`}</p>
+            <p>${api.mode === 'demo' ? `${icon('beaker', 14)} ${esc(t('demoModeBadge'))}` : `API: ${esc(api.apiBase)}`}</p>
           </div>
 
           <div class="topbar-actions">
             ${
               api.mode === 'demo'
-                ? `<button type="button" class="btn-secondary btn-sm" id="btn-reset-demo">↺ ${esc(t('resetDemoBtn'))}</button>`
+                ? `<button type="button" class="btn-secondary btn-sm" id="btn-reset-demo">${icon('refresh', 14)} ${esc(t('resetDemoBtn'))}</button>`
                 : ''
             }
             <div class="realtime-pill ${state.realtimeConnected ? 'connected' : ''}" id="rt-status-pill">
@@ -305,7 +306,7 @@ function renderApp() {
             </div>
             ${renderLangPills(i18n.lang)}
             <button type="button" class="btn-secondary btn-sm" id="btn-toggle-theme">
-              ${state.theme === 'dark' ? '☀️' : '🌙'} ${esc(t('themeToggle'))}
+              ${state.theme === 'dark' ? icon('sun', 14) : icon('moon', 14)} ${esc(t('themeToggle'))}
             </button>
           </div>
         </header>
@@ -319,7 +320,7 @@ function renderApp() {
         .map(
           (item) => `
         <button type="button" class="mobile-nav-btn ${state.route === item.id ? 'active' : ''}" data-nav="${item.id}">
-          <span style="font-size:1.15rem;">${item.icon}</span>
+          <span class="nav-item-icon">${item.icon}</span>
           <span>${esc(item.label)}</span>
         </button>
       `
@@ -448,8 +449,9 @@ function renderCurrentView() {
       <div class="pill-tabs">
         ${assetTypes
           .map((type) => {
-            const label = type === 'ALL' ? t('filterAll') : `${ASSET_ICONS[type] || ''} ${t(`type_${type}`)}`;
-            return `<button type="button" class="pill-tab ${state.assetFilter === type ? 'active' : ''}" data-filter-type="${type}">${esc(label)}</button>`;
+            const iconHtml = type === 'ALL' ? '' : `${icon(ASSET_ICONS[type] || 'evCharger', 14)} `;
+            const label = type === 'ALL' ? t('filterAll') : t(`type_${type}`);
+            return `<button type="button" class="pill-tab ${state.assetFilter === type ? 'active' : ''}" data-filter-type="${type}">${iconHtml}${esc(label)}</button>`;
           })
           .join('')}
       </div>
@@ -559,7 +561,7 @@ function renderLocationsView(container, t, isAdmin) {
             <div class="station-card" style="cursor:default;">
               <div class="station-card-head">
                 <div>
-                  <h4 class="station-title">📍 ${esc(loc.name)}</h4>
+                  <h4 class="station-title">${icon('mapPin', 16)} ${esc(loc.name)}</h4>
                   <div class="station-meta"><span class="badge badge-normal">${esc(loc.tag)}</span></div>
                   <div class="station-meta" style="margin-top:6px;">${esc(loc.address)}</div>
                 </div>

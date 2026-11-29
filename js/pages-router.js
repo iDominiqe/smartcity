@@ -115,7 +115,7 @@ export class PagesRouter {
           .map((item) => {
             const isActiveItem = item.type === 'page' && item.slug === this.activeSlug;
             const hlClass = item.highlight ? ' highlight' : '';
-            return `<button type="button" class="submenu-item${hlClass}${isActiveItem ? ' active' : ''}" data-nav-type="${item.type}" data-nav-target="${escapeHtml(item.slug || item.target)}">${escapeHtml(this.t(item.label))}</button>`;
+            return `<button type="button" class="submenu-item${hlClass}${isActiveItem ? ' active' : ''}" data-nav-type="${item.type}" data-nav-target="${escapeHtml(item.slug || item.href || item.target)}">${escapeHtml(this.t(item.label))}</button>`;
           })
           .join('');
 
@@ -167,7 +167,7 @@ export class PagesRouter {
           .map((item) => {
             const isActiveItem = item.type === 'page' && item.slug === this.activeSlug;
             const hlClass = item.highlight ? ' highlight' : '';
-            return `<button type="button" class="mobile-submenu-item${hlClass}${isActiveItem ? ' active' : ''}" data-nav-type="${item.type}" data-nav-target="${escapeHtml(item.slug || item.target)}">${escapeHtml(this.t(item.label))}</button>`;
+            return `<button type="button" class="mobile-submenu-item${hlClass}${isActiveItem ? ' active' : ''}" data-nav-type="${item.type}" data-nav-target="${escapeHtml(item.slug || item.href || item.target)}">${escapeHtml(this.t(item.label))}</button>`;
           })
           .join('');
 
@@ -216,6 +216,11 @@ export class PagesRouter {
       if (this.onOpenChargerStudio) {
         this.onOpenChargerStudio();
       }
+      return;
+    }
+
+    if (type === 'link') {
+      if (target) window.location.href = target;
       return;
     }
 
@@ -376,9 +381,9 @@ export class PagesRouter {
                   <span class="sub-model-price">${escapeHtml(this.t(m.price))}</span>
                 </div>
                 <div class="sub-model-meta">
-                  <div><span>📐</span> ${escapeHtml(this.t(m.area))}</div>
-                  <div><span>☀️</span> ${escapeHtml(this.t(m.solar))}</div>
-                  <div><span>🔋</span> ${escapeHtml(this.t(m.battery))}</div>
+                  <div>${escapeHtml(this.t(m.area))}</div>
+                  <div>${escapeHtml(this.t(m.solar))}</div>
+                  <div>${escapeHtml(this.t(m.battery))}</div>
                 </div>
                 <p>${escapeHtml(this.t(m.details))}</p>
               </div>
@@ -462,12 +467,12 @@ export class PagesRouter {
       <div class="sub-actions-row">
         ${
           page.pdfUrl
-            ? `<a class="btn-primary sub-btn-link" href="${escapeHtml(page.pdfUrl)}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(page.pdfLabel || this.ui('downloadPdf'))}</a>`
+            ? `<a class="btn-primary sub-btn-link" href="${escapeHtml(page.pdfUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(page.pdfLabel || this.ui('downloadPdf'))}</a>`
             : ''
         }
         ${
           page.quoteSubject
-            ? `<a class="btn-secondary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(page.quoteSubject)}">✉️ ${escapeHtml(this.ui('requestQuote'))}</a>`
+            ? `<a class="btn-secondary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(page.quoteSubject)}">${escapeHtml(this.ui('requestQuote'))}</a>`
             : ''
         }
         ${
@@ -632,9 +637,9 @@ export class PagesRouter {
                 <p><strong>${escapeHtml(this.t(post.summary))}</strong></p>
                 ${Array.isArray(extraParas) ? extraParas.map((txt) => `<p>${escapeHtml(txt)}</p>`).join('') : ''}
                 <div class="sub-actions-row">
-                  <button type="button" class="btn-secondary" data-open-page="neo-ombrieres-huwart">☀️ NEO® HUWART</button>
-                  <button type="button" class="btn-secondary" data-open-page="ombriere-aper-recharge-dc">⚡ APER DC 80 kW</button>
-                  <a class="btn-primary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(this.t(post.title))}">✉️ ${escapeHtml(this.ui('requestQuote'))}</a>
+                  <button type="button" class="btn-secondary" data-open-page="neo-ombrieres-huwart">NEO® HUWART</button>
+                  <button type="button" class="btn-secondary" data-open-page="ombriere-aper-recharge-dc">APER DC 80 kW</button>
+                  <a class="btn-primary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(this.t(post.title))}">${escapeHtml(this.ui('requestQuote'))}</a>
                 </div>
               </article>
             </section>

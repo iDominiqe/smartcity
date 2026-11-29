@@ -1,6 +1,7 @@
 /**
  * Pure UI HTML render helpers for Smart-City-Led Control Platform.
  */
+import { icon as svgIcon } from './icons.js';
 
 export function esc(val) {
   return String(val ?? '')
@@ -23,15 +24,15 @@ export function formatRelativeTime(iso, neverLabel = 'Never') {
 }
 
 export const ASSET_ICONS = {
-  EV_CHARGER_ALARM: '🔌',
-  SOLAR_PV: '☀️',
-  SMART_PARKING: '🅿️',
-  WIND_TURBINE: '🌬️',
-  HVAC_AC: '❄️'
+  EV_CHARGER_ALARM: 'evCharger',
+  SOLAR_PV: 'solar',
+  SMART_PARKING: 'parking',
+  WIND_TURBINE: 'wind',
+  HVAC_AC: 'hvac'
 };
 
 export function renderStationCard(station, t) {
-  const icon = ASSET_ICONS[station.assetType] || '⚡';
+  const icon = svgIcon(ASSET_ICONS[station.assetType] || 'evCharger', 18);
   const secClass =
     station.securityState === 'ALARM'
       ? 'is-alarm'
@@ -96,7 +97,7 @@ export function renderStationCard(station, t) {
 }
 
 export function renderStationDetail(station, alerts, telemetryPoints, apiBase, t, isAdmin) {
-  const icon = ASSET_ICONS[station.assetType] || '⚡';
+  const icon = svgIcon(ASSET_ICONS[station.assetType] || 'evCharger', 20);
   const s = station.latestSecurity || {};
   const m = station.latestMetrics || {};
   const spectrum = Array.isArray(s.acousticSpectrum) && s.acousticSpectrum.length
@@ -131,7 +132,7 @@ export function renderStationDetail(station, alerts, telemetryPoints, apiBase, t
         <td>${Number(pt.security?.acousticHfDb ?? 0).toFixed(1)} dB</td>
         <td>${Number(pt.security?.grinderMatchScore ?? 0).toFixed(0)}%</td>
         <td>${Number(pt.security?.vibrationG ?? 0).toFixed(2)} G</td>
-        <td>${pt.security?.cableLoopClosed === false ? '❌ OPEN' : '✅ OK'}</td>
+        <td>${pt.security?.cableLoopClosed === false ? `<span class="badge badge-alarm">${svgIcon('alertTriangle', 12)} OPEN</span>` : `<span class="badge badge-normal">${svgIcon('check', 12)} OK</span>`}</td>
       </tr>
     `;
   }).join('');
@@ -228,10 +229,10 @@ export function renderStationDetail(station, alerts, telemetryPoints, apiBase, t
           <div class="panel" style="padding:14px;background:var(--bg-elevated);">
             <h4 style="margin:0 0 10px;">${esc(t('simTitle'))}</h4>
             <div class="sim-buttons">
-              <button type="button" class="btn-secondary btn-sm" data-sim-scenario="NORMAL" data-station-id="${esc(station.id)}">🟢 ${esc(t('simNormal'))}</button>
-              <button type="button" class="btn-warning btn-sm" data-sim-scenario="WARNING_NOISE" data-station-id="${esc(station.id)}">🟠 ${esc(t('simWarning'))}</button>
-              <button type="button" class="btn-danger btn-sm" data-sim-scenario="ALARM_DOOR_TAMPER" data-station-id="${esc(station.id)}">🚨 ${esc(t('simDoor'))}</button>
-              <button type="button" class="btn-danger btn-sm" data-sim-scenario="ALARM_GRINDER_CUT" data-station-id="${esc(station.id)}">🔥 ${esc(t('simGrinder'))}</button>
+              <button type="button" class="btn-secondary btn-sm" data-sim-scenario="NORMAL" data-station-id="${esc(station.id)}">${svgIcon('check', 14)} ${esc(t('simNormal'))}</button>
+              <button type="button" class="btn-warning btn-sm" data-sim-scenario="WARNING_NOISE" data-station-id="${esc(station.id)}">${svgIcon('alertTriangle', 14)} ${esc(t('simWarning'))}</button>
+              <button type="button" class="btn-danger btn-sm" data-sim-scenario="ALARM_DOOR_TAMPER" data-station-id="${esc(station.id)}">${svgIcon('lock', 14)} ${esc(t('simDoor'))}</button>
+              <button type="button" class="btn-danger btn-sm" data-sim-scenario="ALARM_GRINDER_CUT" data-station-id="${esc(station.id)}">${svgIcon('shieldAlert', 14)} ${esc(t('simGrinder'))}</button>
             </div>
           </div>
 

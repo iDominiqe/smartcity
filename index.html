@@ -2,363 +2,386 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060b17" />
-  <title>Smart-City-Led.com — 3D Solar Smart City &amp; EV Ecosystem</title>
-  <meta name="description" content="Interactive 3D scroll-driven showcase of a solar-powered smart mini-city, solar EV charging station, and evening residential solar storage ecosystem." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Smart-City-Led.com — European Solar Microgrids, EV Charging &amp; Climate Engineering</title>
+  <meta name="description" content="Smart-City-Led.com designs and deploys autonomous solar photovoltaic canopies (APER Law), 500V DC EV fast chargers with anti-theft monitoring, and solar HVAC systems across Europe." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-
-  <link rel="modulepreload" href="js/main.js" />
-  <link rel="modulepreload" href="js/i18n.js" />
-  <link rel="modulepreload" href="js/data/nav-menu.js" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/subpages.css" />
-  <link rel="stylesheet" href="css/ac-studio.css" />
+  <link rel="stylesheet" href="css/corporate.css" />
 </head>
 <body>
-  <!-- Top Scroll Progress Strip -->
-  <div class="scroll-progress-bar" aria-hidden="true">
-    <div id="scroll-progress-fill"></div>
+  <!-- Corporate Utility Bar -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="utility-meta">
+        <span data-i18n="utilRegion">France &amp; European Union Engineering · Since 2015</span>
+        <a href="tel:+33218886418">+33 (0)2 18 88 64 18</a>
+        <a href="mailto:info@smart-city-led.com">info@smart-city-led.com</a>
+      </div>
+      <div class="utility-links">
+        <a href="city-demo.html" data-i18n="utilCityDemo">3D Solar Microgrid Demo</a>
+        <a href="portal/" data-i18n="utilPortal">Client SCADA Portal</a>
+      </div>
+    </div>
   </div>
 
-  <!-- Full-Viewport Fixed 3D WebGL Diorama -->
-  <canvas id="city-canvas" aria-label="Interactive 3D Solar Smart City Scene"></canvas>
-
-  <!-- Fixed Header & Live Telemetry HUD -->
-  <header class="site-header">
-    <div class="header-row">
-      <a href="#top" class="brand" data-jump-stage="stage-1">
-        <span class="brand-icon" aria-hidden="true">☀️</span>
-        <span class="brand-text">
-          <span class="brand-name">Smart-City-Led.com</span>
-          <span class="brand-tag" data-i18n="brandTag">SOLAR · LED · EV</span>
+  <!-- Sticky Corporate Header -->
+  <header class="corp-header">
+    <div class="container corp-header-inner">
+      <a href="#top" id="btn-brand-home" class="corp-brand">
+        <span class="corp-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <path d="M6.5 14v7M3 17.5h7" />
+          </svg>
+        </span>
+        <span class="corp-brand-text">
+          <span class="corp-brand-name">Smart-City-Led.com</span>
+          <span class="corp-brand-tag" data-i18n="brandTag">SOLAR · EV CHARGING · CLIMATE</span>
         </span>
       </a>
 
-      <nav class="main-nav" id="main-nav-list" aria-label="Main navigation"></nav>
+      <nav class="corp-nav" id="main-nav-list" aria-label="Main navigation"></nav>
 
-      <div class="header-actions">
-        <a href="portal/" class="lang-btn" style="text-decoration:none;padding:5px 10px;border:1px solid rgba(56,189,248,0.4);color:#38bdf8;">⚡ Portal</a>
+      <div class="corp-header-actions">
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
           <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false">BG</button>
           <button type="button" class="lang-btn" data-lang="ro" aria-pressed="false">RO</button>
         </div>
-        <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-expanded="false" aria-label="Menu">☰</button>
+        <a href="portal/" class="btn-portal-link" data-i18n="portalBtn">Client Portal</a>
+        <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-expanded="false" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
       </div>
     </div>
 
     <div id="mobile-menu-drawer" class="mobile-menu-drawer" hidden></div>
-
-    <div class="hud-bar" aria-live="polite">
-      <div class="hud-item">
-        <span class="hud-dot amber"></span>
-        <span class="hud-label" data-i18n="hudTimeLabel">Simulation Time</span>
-        <span class="hud-val" id="hud-time">12:30</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-dot cyan"></span>
-        <span class="hud-label" data-i18n="hudSolarLabel">Solar Output</span>
-        <span class="hud-val" id="hud-solar">485 kW</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-dot"></span>
-        <span class="hud-label" data-i18n="hudEvLabel">EV Battery</span>
-        <span class="hud-val" id="hud-ev">42%</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-dot cyan"></span>
-        <span class="hud-label" data-i18n="hudGridLabel">Grid Mode</span>
-        <span class="hud-val" id="hud-grid">Solar Peak → City</span>
-      </div>
-    </div>
   </header>
 
-  <!-- Right-Side Stage Quick-Jump Dots -->
-  <aside class="stage-rail" aria-label="Story chapters">
-    <button type="button" class="stage-dot active" data-start="0" data-end="0.22" data-jump-stage="stage-1" title="Stage 1"></button>
-    <button type="button" class="stage-dot" data-start="0.22" data-end="0.48" data-jump-stage="stage-2" title="Stage 2"></button>
-    <button type="button" class="stage-dot" data-start="0.48" data-end="0.74" data-jump-stage="stage-3" title="Stage 3"></button>
-    <button type="button" class="stage-dot" data-start="0.74" data-end="1.01" data-jump-stage="stage-4" title="Stage 4"></button>
-  </aside>
-
-  <!-- Bottom-Right 3D Viewport Controls -->
-  <div class="viewport-controls">
-    <div id="orbit-hint" class="orbit-hint" hidden data-i18n="orbitHint">
-      Drag to rotate · Scroll to zoom · Right-click to pan
-    </div>
-    <div class="controls-pill">
-      <button type="button" id="btn-mode-story" class="ctrl-btn active" data-i18n="modeStory">Story Scroll</button>
-      <button type="button" id="btn-mode-orbit" class="ctrl-btn" data-i18n="modeOrbit">Free 3D Orbit</button>
-      <button type="button" id="btn-flow-boost" class="ctrl-btn" data-i18n="btnFlowBoost">Energy Flow: Normal</button>
-      <button type="button" class="ctrl-btn time-mode-btn" data-time-mode="morning" data-i18n="timeMorning" aria-pressed="false">🌅 Morning</button>
-      <button type="button" class="ctrl-btn time-mode-btn" data-time-mode="day" data-i18n="timeDay" aria-pressed="false">☀️ Day</button>
-      <button type="button" class="ctrl-btn time-mode-btn" data-time-mode="sunset" data-i18n="timeSunset" aria-pressed="false">🌇 Sunset</button>
-      <button type="button" class="ctrl-btn time-mode-btn" data-time-mode="night" data-i18n="timeNight" aria-pressed="false">🌙 Night</button>
-    </div>
-  </div>
-
-  <!-- Subpage View (Smart-City-Led.com Pages & Category Submenus) -->
+  <!-- Subpage View (20+ Product Pages, Calculators & 17 Blog Posts) -->
   <section id="subpage-view" class="subpage-view" hidden aria-live="polite">
     <div id="subpage-content" class="subpage-content"></div>
   </section>
 
-  <!-- Scroll-Driven 3D Story Chapters -->
-  <main id="top" class="homepage-main">
-    <section id="story-track" class="story-track">
-      <!-- Stage 1: Solar Mini-City -->
-      <article id="stage-1" class="story-step">
-        <div class="story-card is-active" data-stage="1" data-start="0" data-end="0.22">
-          <span class="stage-badge" data-i18n="stage1Badge">STAGE 01 · DAYLIGHT SOLAR MICROGRID</span>
-          <h1 data-i18n="stage1Title">Solar Panels Powering the Entire Mini-City</h1>
-          <p data-i18n="stage1Desc">
-            High-efficiency photovoltaic arrays and smart sun-tracking rooftop panels capture peak midday radiation. Clean DC power flows straight into the Central Battery Hub and energizes urban towers, parks, and adaptive LED infrastructure.
+  <!-- Fast Static Corporate Homepage -->
+  <main id="corporate-main">
+    <!-- Hero -->
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="heroEyebrow">EUROPEAN CLEAN ENERGY &amp; INFRASTRUCTURE ENGINEERING</span>
+          <h1 data-i18n="heroTitle">Autonomous Solar Microgrids, APER Carports &amp; Protected EV Infrastructure</h1>
+          <p data-i18n="heroSubtitle">
+            Smart-City-Led.com designs and deploys industrial photovoltaic canopies, Na-ion buffered DC fast chargers with anti-theft monitoring, and solar HVAC systems for commercial sites, hospitality, and municipalities.
           </p>
-          <div class="card-stats">
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage1Stat1Label">Grid Autonomy</span>
-              <span class="stat-val" data-i18n="stage1Stat1Val">96.4%</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage1Stat2Label">LED Efficiency</span>
-              <span class="stat-val" data-i18n="stage1Stat2Val">+68%</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage1Stat3Label">CO₂ Offset</span>
-              <span class="stat-val" data-i18n="stage1Stat3Val">42.8 t/day</span>
-            </div>
+          <div class="hero-actions">
+            <a href="#solutions" class="btn-corp-primary" data-i18n="heroCtaPrimary">Explore Engineering Solutions</a>
+            <button type="button" class="btn-corp-secondary" data-open-page="contact" data-i18n="heroCtaSecondary">Request Technical Study</button>
           </div>
-          <div class="scroll-prompt">
-            <span class="scroll-arrow" aria-hidden="true">↓</span>
-            <span data-i18n="scrollPrompt">Scroll down to guide the solar energy journey</span>
+          <div class="hero-kpi-strip tabular-nums">
+            <div class="hero-kpi">
+              <strong data-i18n="kpi1Val">11+ Years</strong>
+              <span data-i18n="kpi1Label">European Field Deployment</span>
+            </div>
+            <div class="hero-kpi">
+              <strong data-i18n="kpi2Val">80 kW DC</strong>
+              <span data-i18n="kpi2Label">Off-Grid Solar-to-EV Charging</span>
+            </div>
+            <div class="hero-kpi">
+              <strong data-i18n="kpi3Val">100 kWh</strong>
+              <span data-i18n="kpi3Label">Sodium-Ion Buffer Storage</span>
+            </div>
+            <div class="hero-kpi">
+              <strong data-i18n="kpi4Val">-80% to -90%</strong>
+              <span data-i18n="kpi4Label">Solar HVAC Energy Reduction</span>
+            </div>
           </div>
         </div>
-      </article>
 
-      <!-- Stage 2: Electric Car Approaching & Charging at Solar Station -->
-      <article id="stage-2" class="story-step">
-        <div class="story-card" data-stage="2" data-start="0.22" data-end="0.48">
-          <span class="stage-badge emerald" data-i18n="stage2Badge">STAGE 02 · SOLAR EV SUPERCHARGING</span>
-          <h2 data-i18n="stage2Title">Electric Car Arrives at the Solar Charging Hub</h2>
-          <p data-i18n="stage2Desc">
-            Follow the smart boulevard as the electric vehicle pulls into the cantilevered solar canopy station. Concentrated photovoltaic energy streams directly from the station roof into the charging pedestal and rapidly tops up the EV battery with zero fossil grid draw.
-          </p>
-          <div class="card-stats">
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage2Stat1Label">Canopy Peak</span>
-              <span class="stat-val" data-i18n="stage2Stat1Val">180 kW</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage2Stat2Label">Charge Speed</span>
-              <span class="stat-val" data-i18n="stage2Stat2Val">22% → 100%</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage2Stat3Label">Clean Origin</span>
-              <span class="stat-val" data-i18n="stage2Stat3Val">100% Solar</span>
-            </div>
+        <div class="hero-media-card">
+          <img src="assets/corporate/hero-solar-canopy.jpg" alt="NEO HUWART Commercial Solar Photovoltaic Canopy" fetchpriority="high" />
+          <div class="hero-media-caption">
+            <span data-i18n="heroCaption">NEO® HUWART Commercial Photovoltaic Canopy — APER &amp; Huwart Law Compliant</span>
+            <a href="#page/neo-ombrieres-huwart" data-open-page="neo-ombrieres-huwart" data-i18n="heroCaptionLink">View APER Canopy Specs →</a>
           </div>
         </div>
-      </article>
-
-      <!-- Stage 3: Evening Drive Home & Solar Home Power -->
-      <article id="stage-3" class="story-step">
-        <div class="story-card" data-stage="3" data-start="0.48" data-end="0.74">
-          <span class="stage-badge amber" data-i18n="stage3Badge">STAGE 03 · EVENING RETURN &amp; SOLAR CHARGING</span>
-          <h2 data-i18n="stage3Title">Dusk Falls: Solar Storage Powers Home &amp; Charges EV</h2>
-          <p data-i18n="stage3Desc">
-            As sunset turns into deep evening, Smart-City-Led streetlamps and headlights illuminate automatically. The EV parks in the driveway and receives clean stored solar power directly from the home rooftop array and wall battery.
-          </p>
-          <div class="card-stats">
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage3Stat1Label">Wall Battery</span>
-              <span class="stat-val" data-i18n="stage3Stat1Val">28.5 kWh</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage3Stat2Label">Home → EV Charge</span>
-              <span class="stat-val" data-i18n="stage3Stat2Val">82% → 100%</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage3Stat3Label">Smart LEDs</span>
-              <span class="stat-val" data-i18n="stage3Stat3Val">Auto-Dim</span>
-            </div>
-          </div>
-          <div class="cta-row">
-            <button type="button" id="btn-open-home-studio" class="btn-primary" data-i18n="btnOpenHomeStudio">🏠 3D Smart Home Studio (Day / Night)</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Stage 4: EV Drives from Home to Smart-City-Led.com NEO Clim® Flagship Store -->
-      <article id="stage-4" class="story-step">
-        <div class="story-card" data-stage="4" data-start="0.74" data-end="1.01">
-          <span class="stage-badge icy" data-i18n="stage4Badge">STAGE 04 · NEO CLIM® AT SMART-CITY-LED.COM STORE</span>
-          <h2 data-i18n="stage4Title">Arriving at Smart-City-Led.com Storefront &amp; NEO Clim® Vitrine</h2>
-          <p data-i18n="stage4Desc">
-            From the solar-charged home, the EV parks outside the illuminated Smart-City-Led.com · NEO CLIM® boutique. Step up to the glowing glass vitrine displaying the vertical white NEO Clim® Premium mobile AC unit and rental showcase.
-          </p>
-          <div class="card-stats">
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage4Stat1Label">Solar HVAC</span>
-              <span class="stat-val" data-i18n="stage4Stat1Val">Inverter A+++</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage4Stat2Label">Energy Savings</span>
-              <span class="stat-val" data-i18n="stage4Stat2Val">-80% to -90%</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="stage4Stat3Label">ZEPHYR Cooler</span>
-              <span class="stat-val" data-i18n="stage4Stat3Val">-5° to -15°C</span>
-            </div>
-          </div>
-          <div class="cta-row">
-            <button type="button" id="btn-open-ac-studio" class="btn-primary" data-i18n="btnOpenAcStudio">🧊 3D AC Studio (Cool / Heat)</button>
-            <button type="button" id="btn-open-neoclim" class="btn-secondary" data-i18n="btnOpenNeoClim">Explore NEO Clim®</button>
-            <button type="button" id="btn-open-zephyr" class="btn-secondary" data-i18n="btnOpenZephyr">ZEPHYR Sun Cooler®</button>
-            <button type="button" id="btn-enter-3d" class="btn-secondary" data-i18n="btnExplore3d">Enter Free 3D Orbit</button>
-            <button type="button" id="btn-back-top" class="btn-secondary" data-i18n="btnBackTop">Replay Journey</button>
-          </div>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <!-- Lower Interactive Content -->
-    <div class="content-sections">
-      <!-- Interactive Solar & LED Savings Calculator -->
-      <section id="calculator" class="section-inner">
-        <div class="section-head">
-          <span class="stage-badge emerald" data-i18n="calcSectionBadge">INTERACTIVE ROI ESTIMATOR</span>
-          <h2 data-i18n="calcSectionTitle">Solar &amp; Smart LED Savings Calculator</h2>
-          <p data-i18n="calcSectionSubtitle">
-            Estimate annual clean energy generation, LED lighting savings, and EV charging autonomy for your building or municipality.
+    <!-- Core Business Divisions -->
+    <section id="solutions" class="corp-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="divEyebrow">CORE BUSINESS DIVISIONS</span>
+          <h2 data-i18n="divTitle">Integrated Hardware &amp; Grid Intelligence</h2>
+          <p data-i18n="divSubtitle">
+            Turnkey photovoltaic structures, rapid DC charging bays with active copper protection, and autonomous climate engineering.
           </p>
         </div>
 
-        <div class="calc-grid">
-          <div class="calc-inputs">
-            <div class="input-group">
-              <label for="calc-roof">
-                <span data-i18n="calcRoofLabel">Solar Roof Area (m²)</span>
-                <span class="input-val" id="calc-roof-val">120 m²</span>
-              </label>
-              <input id="calc-roof" type="range" min="20" max="600" step="10" value="120" />
+        <div class="divisions-grid">
+          <article class="division-card">
+            <div class="division-img-wrap">
+              <img src="assets/corporate/solar-microgrid-roof.jpg" alt="Commercial Bifacial Rooftop Solar Microgrid" loading="lazy" />
             </div>
+            <div class="division-body">
+              <span class="division-kicker" data-i18n="div1Kicker">DIVISION 01 · SOLAR &amp; APER LAW</span>
+              <h3 data-i18n="div1Title">Photovoltaic Parking Canopies &amp; Rooftop Microgrids</h3>
+              <p data-i18n="div1Desc">
+                Modular Magnelis ZM310 solar canopies (NEO® HUWART), lightweight glass-free eArc retrofits, RE2020 autonomous homes, and structural BE certifications.
+              </p>
+              <div class="division-links">
+                <button type="button" class="link-pill" data-open-page="neo-ombrieres-huwart" data-i18n="div1Btn1">NEO® HUWART Canopy</button>
+                <button type="button" class="link-pill" data-open-page="neo-retrofit" data-i18n="div1Btn2">Solar Retrofit eArc</button>
+                <a href="city-demo.html" class="link-pill" data-i18n="div1Btn3">3D Microgrid Demo</a>
+              </div>
+            </div>
+          </article>
 
-            <div class="input-group">
-              <label for="calc-poles">
-                <span data-i18n="calcPolesLabel">Smart LED Streetlights</span>
-                <span class="input-val" id="calc-poles-val">18</span>
-              </label>
-              <input id="calc-poles" type="range" min="0" max="120" step="2" value="18" />
+          <article class="division-card">
+            <div class="division-img-wrap">
+              <img src="assets/corporate/ev-safecharge-hub.jpg" alt="SafeCharge X1 500V DC Fast EV Charger and Na-ion Battery" loading="lazy" />
             </div>
+            <div class="division-body">
+              <span class="division-kicker" data-i18n="div2Kicker">DIVISION 02 · EV INFRASTRUCTURE</span>
+              <h3 data-i18n="div2Title">SafeCharge X1 500V DC &amp; Anti-Theft Monitoring</h3>
+              <p data-i18n="div2Desc">
+                60–80 kW direct DC/DC fast chargers paired with 100 kWh Sodium-Ion storage, Nayax contactless payment, and 24/7 acoustic/vibration/cable-loop protection.
+              </p>
+              <div class="division-links">
+                <button type="button" class="link-pill" data-open-page="ombriere-aper-recharge-dc" data-i18n="div2Btn1">APER 80 kW DC Canopy</button>
+                <button type="button" class="link-pill" data-open-page="recharge-intelligente" data-i18n="div2Btn2">Smart RSO Charging</button>
+                <a href="portal/" class="link-pill" data-i18n="div2Btn3">SCADA Fleet Portal</a>
+              </div>
+            </div>
+          </article>
 
-            <div class="input-group">
-              <label for="calc-ev">
-                <span data-i18n="calcEvLabel">EV Daily Commute (km)</span>
-                <span class="input-val" id="calc-ev-val">45 km</span>
-              </label>
-              <input id="calc-ev" type="range" min="0" max="200" step="5" value="45" />
+          <article class="division-card">
+            <div class="division-img-wrap">
+              <img src="assets/corporate/neo-clim-hospitality.jpg" alt="NEO Clim Solar Air Conditioning and ZEPHYR Shading" loading="lazy" />
             </div>
+            <div class="division-body">
+              <span class="division-kicker" data-i18n="div3Kicker">DIVISION 03 · NEO CLIM® &amp; ZEPHYR</span>
+              <h3 data-i18n="div3Title">Solar Air Conditioning &amp; Zero-Refrigerant Cooling</h3>
+              <p data-i18n="div3Desc">
+                Hybrid AC/DC A+++ solar inverter splits, Season 2027 zero-Capex hospitality mobile AC rentals, and patented ZEPHYR Sun Cooler® thermal shading.
+              </p>
+              <div class="division-links">
+                <button type="button" class="link-pill" data-open-page="neo-clim-location" data-i18n="div3Btn1">NEO Clim® Rental</button>
+                <button type="button" class="link-pill" data-open-page="neo-clim-solaire" data-i18n="div3Btn2">NEO Solar HVAC</button>
+                <button type="button" class="link-pill" data-open-page="zephyr-cooler" data-i18n="div3Btn3">ZEPHYR Sun Cooler®</button>
+              </div>
+            </div>
+          </article>
 
-            <div class="input-group">
-              <label for="calc-sun" data-i18n="calcSunLabel">Region Solar Profile</label>
-              <select id="calc-sun">
-                <option value="1650" data-i18n="calcSunSouth">Southern Europe / High Sun (1,650 kWh/kWp)</option>
-                <option value="1320" selected data-i18n="calcSunCentral">Central / Eastern Europe (1,320 kWh/kWp)</option>
-                <option value="1050" data-i18n="calcSunNorth">Northern Europe (1,050 kWh/kWp)</option>
-              </select>
+          <article class="division-card">
+            <div class="division-img-wrap">
+              <img src="assets/corporate/wind-hybrid-energy.jpg" alt="Hybrid Vertical Wind Turbine and Commercial Solar Array" loading="lazy" />
             </div>
-          </div>
-
-          <div class="calc-outputs">
-            <div class="calc-card">
-              <span class="calc-card-label" data-i18n="calcOutSolar">Annual Solar Generation</span>
-              <span class="calc-card-value" id="calc-res-solar">33,264 kWh</span>
+            <div class="division-body">
+              <span class="division-kicker" data-i18n="div4Kicker">DIVISION 04 · HYBRID MICROGRIDS</span>
+              <h3 data-i18n="div4Title">Wind Turbines, Smart LED &amp; Multi-Asset Telemetry</h3>
+              <p data-i18n="div4Desc">
+                Combine solar PV, vertical-axis wind generation, adaptive municipal LED lighting, and real-time asset supervision from one centralized platform.
+              </p>
+              <div class="division-links">
+                <button type="button" class="link-pill" data-open-page="neo-all-in-one" data-i18n="div4Btn1">NEO All In One® Storage</button>
+                <button type="button" class="link-pill" data-open-page="notes-de-calcul-be" data-i18n="div4Btn2">Engineering &amp; Certs</button>
+              </div>
             </div>
-            <div class="calc-card">
-              <span class="calc-card-label" data-i18n="calcOutSavings">Estimated Annual Savings</span>
-              <span class="calc-card-value" id="calc-res-savings">€9,322</span>
-            </div>
-            <div class="calc-card">
-              <span class="calc-card-label" data-i18n="calcOutCo2">CO₂ Emissions Prevented</span>
-              <span class="calc-card-value" id="calc-res-co2">14.8 t</span>
-            </div>
-            <div class="calc-card">
-              <span class="calc-card-label" data-i18n="calcOutEvKm">Free Solar EV Range / Year</span>
-              <span class="calc-card-value" id="calc-res-evkm">16,425 km</span>
-            </div>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Solutions Showcase -->
-      <section id="solutions" class="section-inner">
-        <div class="section-head">
-          <span class="stage-badge" data-i18n="solSectionBadge">SMART-CITY-LED.COM ARCHITECTURE</span>
-          <h2 data-i18n="solSectionTitle">Integrated Hardware &amp; Grid Intelligence</h2>
-        </div>
-
-        <div class="solutions-grid">
-          <div class="sol-card">
-            <div class="sol-icon" aria-hidden="true">⚡</div>
-            <h3 data-i18n="sol1Title">Bifacial Solar Microgrids</h3>
-            <p data-i18n="sol1Desc">
-              High-yield rooftop and ground-mount photovoltaic arrays paired with real-time MPPT inverters and district lithium-iron-phosphate storage hubs.
-            </p>
-          </div>
-
-          <div class="sol-card">
-            <div class="sol-icon" aria-hidden="true">💡</div>
-            <h3 data-i18n="sol2Title">Adaptive Smart LED Poles</h3>
-            <p data-i18n="sol2Desc">
-              Motion-aware, twilight-calibrated LED street luminaires with integrated solar top-caps and IoT telemetry that reduce municipal lighting consumption by up to 72%.
-            </p>
-          </div>
-
-          <div class="sol-card">
-            <div class="sol-icon" aria-hidden="true">🚗</div>
-            <h3 data-i18n="sol3Title">Solar EV Canopies &amp; V2H</h3>
-            <p data-i18n="sol3Desc">
-              Modular solar carports delivering fast DC charging during peak daylight and bidirectional Vehicle-to-Home energy sharing throughout the evening.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="site-footer">
-        <div class="footer-left">
-          <strong>Smart-City-Led.com</strong>
-          <p data-i18n="footerTagline">
-            Designing clean solar microgrids, adaptive Smart LED streetscapes, and autonomous EV ecosystems across Europe.
+    <!-- Engineering Capabilities Dark Contrast Band -->
+    <section class="corp-section dark-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.35);" data-i18n="capEyebrow">TECHNICAL &amp; REGULATORY ADVANTAGES</span>
+          <h2 data-i18n="capTitle">Engineered for Grid Autonomy, Compliance &amp; Asset Security</h2>
+          <p data-i18n="capSubtitle">
+            Every installation is backed by structural engineering notes, direct DC efficiency, and continuous remote telemetry.
           </p>
         </div>
-        <div class="footer-right">
-          <span data-i18n="footerDomain">Smart-City-Led.com · GitHub Pages Ready Static 3D Experience</span>
-          <a href="#top" data-jump-stage="stage-1" data-i18n="footerBackTop">Back to Top ↑</a>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/></svg>
+            </div>
+            <h3 data-i18n="cap1Title">APER &amp; Huwart Law Ready</h3>
+            <p data-i18n="cap1Desc">Full compliance roadmaps for commercial car parks (>= 1,500 m²) with vegetated + photovoltaic options and accelerated ROI.</p>
+            <button type="button" class="cap-link" data-open-page="decryptage-loi-aper" data-i18n="cap1Link">Read APER Law Guide →</button>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="cap2Title">Anti-Theft Hardware Security</h3>
+            <p data-i18n="cap2Desc">Armored glass cable bays, continuous copper-loop telemetry, HF angle-grinder acoustic detection, and instant operator alerts.</p>
+            <a href="portal/" class="cap-link" data-i18n="cap2Link">Open Security Portal →</a>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-i18n="cap3Title">French Engineering &amp; Plovdiv Hub</h3>
+            <p data-i18n="cap3Desc">Conceived by Smart City Led® in France since 2015 with dedicated assembly and quality control in Plovdiv, Bulgaria.</p>
+            <button type="button" class="cap-link" data-open-page="equipe-engagement" data-i18n="cap3Link">Meet Our Team →</button>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3 data-i18n="cap4Title">Campsite &amp; Resort Economics</h3>
+            <p data-i18n="cap4Desc">Evaluate electrical simultaneity across mobile-homes and calculate zero-Capex seasonal climate rental margins.</p>
+            <button type="button" class="cap-link" data-open-page="calculateur-simultaneite" data-i18n="cap4Link">Open Simultaneity Tool →</button>
+          </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </section>
+
+    <!-- Secondary 3D Microgrid Showcase Banner + ROI Calculator -->
+    <section id="calculator" class="corp-section alt">
+      <div class="container" style="display:flex;flex-direction:column;gap:42px;">
+        <div class="secondary-demo-banner">
+          <div>
+            <span class="eyebrow" data-i18n="secDemoEyebrow">SECONDARY VISUAL DEMONSTRATION</span>
+            <h2 style="margin:10px 0;" data-i18n="secDemoTitle">Interactive 3D Solar Microgrid &amp; City Showcase</h2>
+            <p style="margin:0 0 18px;color:var(--text-secondary);" data-i18n="secDemoDesc">
+              For presentations and municipal workshops, our interactive 3D diorama illustrates daytime PV generation, EV canopy charging, and evening battery dispatch.
+            </p>
+            <a href="city-demo.html" class="btn-corp-secondary" data-i18n="secDemoBtn">Open Secondary 3D City Demo →</a>
+          </div>
+          <img src="assets/corporate/hero-solar-canopy.jpg" alt="Solar Microgrid Demonstration Preview" loading="lazy" />
+        </div>
+
+        <div>
+          <div class="section-header">
+            <span class="eyebrow" data-i18n="calcBadge">ENGINEERING ESTIMATOR</span>
+            <h2 data-i18n="calcTitle">Solar PV, Smart LED &amp; EV Autonomy Calculator</h2>
+            <p data-i18n="calcSubtitle">
+              Estimate annual clean energy yield, electricity cost savings, CO2 reduction, and solar EV driving range for your facility.
+            </p>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="calc-roof">
+                  <span data-i18n="calcRoofLabel">Solar Roof / Canopy Area (m²)</span>
+                  <span class="input-val tabular-nums" id="calc-roof-val">120 m²</span>
+                </label>
+                <input id="calc-roof" type="range" min="20" max="600" step="10" value="120" />
+              </div>
+
+              <div class="input-group">
+                <label for="calc-poles">
+                  <span data-i18n="calcPolesLabel">Adaptive Smart LED Luminaires</span>
+                  <span class="input-val tabular-nums" id="calc-poles-val">18</span>
+                </label>
+                <input id="calc-poles" type="range" min="0" max="120" step="2" value="18" />
+              </div>
+
+              <div class="input-group">
+                <label for="calc-ev">
+                  <span data-i18n="calcEvLabel">Daily Fleet / EV Mileage (km)</span>
+                  <span class="input-val tabular-nums" id="calc-ev-val">45 km</span>
+                </label>
+                <input id="calc-ev" type="range" min="0" max="200" step="5" value="45" />
+              </div>
+
+              <div class="input-group">
+                <label for="calc-sun" data-i18n="calcSunLabel">European Solar Irradiance Profile</label>
+                <select id="calc-sun">
+                  <option value="1650" data-i18n="calcSunSouth">Southern Europe / Mediterranean (1,650 kWh/kWp)</option>
+                  <option value="1320" selected data-i18n="calcSunCentral">Central / Eastern Europe (1,320 kWh/kWp)</option>
+                  <option value="1050" data-i18n="calcSunNorth">Northern Europe (1,050 kWh/kWp)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-outputs tabular-nums">
+              <div class="calc-card">
+                <span class="calc-card-label" data-i18n="calcOutSolar">Annual Solar Generation</span>
+                <span class="calc-card-value" id="calc-res-solar">33,264 kWh</span>
+              </div>
+              <div class="calc-card">
+                <span class="calc-card-label" data-i18n="calcOutSavings">Estimated Annual Savings</span>
+                <span class="calc-card-value" id="calc-res-savings">€9,322</span>
+              </div>
+              <div class="calc-card">
+                <span class="calc-card-label" data-i18n="calcOutCo2">CO2 Emissions Avoided</span>
+                <span class="calc-card-value" id="calc-res-co2">14.8 t</span>
+              </div>
+              <div class="calc-card">
+                <span class="calc-card-label" data-i18n="calcOutEvKm">Solar EV Range / Year</span>
+                <span class="calc-card-value" id="calc-res-evkm">16,425 km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Interactive 360° 3D Air Conditioner Studio Overlay -->
-  <div id="ac-studio-modal" class="ac-studio-modal" hidden></div>
+  <!-- Corporate Footer -->
+  <footer class="corp-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Smart-City-Led.com</h4>
+          <p data-i18n="footerAbout">
+            Engineering autonomous solar canopies, off-grid DC EV charging hubs, smart LED infrastructure, and solar HVAC systems across Europe since 2015.
+          </p>
+        </div>
 
-  <!-- Interactive 360° 3D Smart Solar Home Studio Overlay -->
-  <div id="home-studio-modal" class="ac-studio-modal" hidden></div>
+        <div class="footer-col">
+          <h4 data-i18n="footerDivCol">Divisions</h4>
+          <a href="#page/neo-ombrieres-huwart" data-open-page="neo-ombrieres-huwart">NEO® HUWART Canopy</a>
+          <a href="#page/ombriere-aper-recharge-dc" data-open-page="ombriere-aper-recharge-dc">APER 80 kW DC Charging</a>
+          <a href="#page/neo-clim-solaire" data-open-page="neo-clim-solaire">NEO Clim® Solar HVAC</a>
+          <a href="#page/zephyr-cooler" data-open-page="zephyr-cooler">ZEPHYR Sun Cooler®</a>
+        </div>
 
-  <script type="module" src="js/main.js"></script>
+        <div class="footer-col">
+          <h4 data-i18n="footerResCol">Resources</h4>
+          <a href="portal/" data-i18n="utilPortal">Client SCADA Portal</a>
+          <a href="city-demo.html" data-i18n="utilCityDemo">3D Solar Microgrid Demo</a>
+          <a href="#page/blog" data-open-page="blog" data-i18n="footerBlog">Engineering Blog (17 Posts)</a>
+          <a href="#page/mentions-legales" data-open-page="mentions-legales" data-i18n="footerLegal">Legal Notices &amp; GDPR</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactCol">Corporate Contact</h4>
+          <a href="mailto:info@smart-city-led.com">info@smart-city-led.com</a>
+          <a href="tel:+33218886418">+33 (0)2 18 88 64 18</a>
+          <p>France · Plovdiv (Bulgaria)</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2015–2026 Smart City Led® / NEO®</span>
+        <span data-i18n="footerBottomRight">Smart-City-Led.com · European Clean Energy Engineering</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/corporate-app.js"></script>
 </body>
 </html>
