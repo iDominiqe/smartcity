@@ -12,9 +12,21 @@ import {
 const i18n = createI18n();
 const api = new ApiClient();
 
+const VALID_THEMES = ['white', 'light', 'dark'];
+const THEME_META_COLORS = {
+  white: '#ffffff',
+  light: '#0f172a',
+  dark: '#090e1a'
+};
+
+function resolveInitialTheme() {
+  const saved = localStorage.getItem('scl_theme') || localStorage.getItem('scl_portal_theme');
+  return VALID_THEMES.includes(saved) ? saved : 'light';
+}
+
 const state = {
   user: null,
-  theme: localStorage.getItem('scl_portal_theme') || 'light',
+  theme: resolveInitialTheme(),
   route: 'dashboard', // 'dashboard' | 'station' | 'locations' | 'alerts' | 'users'
   selectedStationId: null,
   assetFilter: 'ALL',
@@ -28,9 +40,14 @@ const state = {
 };
 
 function applyTheme(theme) {
-  state.theme = theme === 'light' ? 'light' : 'dark';
+  state.theme = VALID_THEMES.includes(theme) ? theme : 'light';
   document.documentElement.setAttribute('data-theme', state.theme);
+  localStorage.setItem('scl_theme', state.theme);
   localStorage.setItem('scl_portal_theme', state.theme);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', THEME_META_COLORS[state.theme]);
+  }
 }
 
 function showToast(title, body, severity = 'INFO') {
@@ -98,6 +115,24 @@ function renderLangPills(activeLang) {
   `;
 }
 
+function renderThemePills(activeTheme, t) {
+  const opts = [
+    { id: 'white', ico: 'sun', label: t('themeWhite') },
+    { id: 'light', ico: 'contrast', label: t('themeLight') },
+    { id: 'dark', ico: 'moon', label: t('themeDark') }
+  ];
+  return `
+    <div class="theme-group" role="group" aria-label="${esc(t('themeToggle'))}">
+      ${opts
+        .map(
+          (o) =>
+            `<button type="button" class="theme-pill ${o.id === activeTheme ? 'active' : ''}" data-set-theme="${o.id}" aria-pressed="${o.id === activeTheme ? 'true' : 'false'}">${icon(o.ico, 13)}<span>${esc(o.label)}</span></button>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
   const root = document.getElementById('app-root');
   const t = (k) => i18n.t(k);
@@ -116,9 +151,7 @@ function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
 
         <div class="login-toolbar">
           ${renderLangPills(i18n.lang)}
-          <button type="button" class="btn-secondary btn-sm" id="btn-toggle-theme">
-            ${state.theme === 'dark' ? `${icon('sun', 14)} Light` : `${icon('moon', 14)} Dark`}
-          </button>
+          ${renderThemePills(state.theme, t)}
         </div>
 
         <div class="pill-tabs" style="margin-bottom:14px;">
@@ -192,9 +225,11 @@ function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
     });
   });
 
-  document.getElementById('btn-toggle-theme')?.addEventListener('click', () => {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-    renderLoginScreen(errorMsg, isNetworkErr);
+  root.querySelectorAll('[data-set-theme]').forEach((b) => {
+    b.addEventListener('click', () => {
+      applyTheme(b.dataset.setTheme);
+      renderLoginScreen(errorMsg, isNetworkErr);
+    });
   });
 
   document.getElementById('btn-fill-admin')?.addEventListener('click', () => {
@@ -283,7 +318,8 @@ function renderApp() {
             <strong>${esc(state.user.fullName)}</strong>
             <span>${esc(state.user.email)} · <span class="badge badge-role">${esc(state.user.role)}</span></span>
           </div>
-          <button type="button" class="btn-secondary btn-sm" id="btn-logout-sidebar">${esc(t('logout'))}</button>
+          <a href="../index.html" class="btn-secondary btn-sm">${icon('arrowLeft', 14)} ${esc(t('backToSite'))}</a>
+          <button type="button" class="btn-secondary btn-sm" id="btn-logout-sidebar">${icon('logout', 14)} ${esc(t('logout'))}</button>
         </div>
       </aside>
 
@@ -305,9 +341,7 @@ function renderApp() {
               <span>${esc(state.realtimeConnected ? t('rtConnected') : t('rtFallback'))}</span>
             </div>
             ${renderLangPills(i18n.lang)}
-            <button type="button" class="btn-secondary btn-sm" id="btn-toggle-theme">
-              ${state.theme === 'dark' ? icon('sun', 14) : icon('moon', 14)} ${esc(t('themeToggle'))}
-            </button>
+            ${renderThemePills(state.theme, t)}
           </div>
         </header>
 
@@ -344,9 +378,11 @@ function renderApp() {
     });
   });
 
-  document.getElementById('btn-toggle-theme')?.addEventListener('click', () => {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-    renderApp();
+  root.querySelectorAll('[data-set-theme]').forEach((b) => {
+    b.addEventListener('click', () => {
+      applyTheme(b.dataset.setTheme);
+      renderApp();
+    });
   });
 
   document.getElementById('btn-logout-sidebar')?.addEventListener('click', async () => {

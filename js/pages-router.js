@@ -9,6 +9,98 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SLUG_HERO_MEDIA = {
+  'neo-ombrieres-huwart': 'assets/corporate/hero-solar-canopy.jpg',
+  'ombriere-pro': 'assets/corporate/hero-solar-canopy.jpg',
+  'decryptage-loi-aper': 'assets/corporate/hero-solar-canopy.jpg',
+  'notes-de-calcul-be': 'assets/corporate/hero-solar-canopy.jpg',
+  'neo-retrofit': 'assets/corporate/solar-microgrid-roof.jpg',
+  'neo-home': 'assets/corporate/solar-microgrid-roof.jpg',
+  'neo-motel': 'assets/corporate/solar-microgrid-roof.jpg',
+  'neo-all-in-one': 'assets/corporate/solar-microgrid-roof.jpg',
+  'neo-tracker': 'assets/corporate/solar-microgrid-roof.jpg',
+  'safecharge-x1': 'assets/corporate/ev-safecharge-hub.jpg',
+  'ombriere-aper-recharge-dc': 'assets/corporate/ev-safecharge-hub.jpg',
+  'recharge-intelligente': 'assets/corporate/ev-safecharge-hub.jpg',
+  'neo-clim-location': 'assets/corporate/neo-clim-hospitality.jpg',
+  'neo-clim-solaire': 'assets/corporate/neo-clim-hospitality.jpg',
+  'zephyr-cooler': 'assets/corporate/neo-clim-hospitality.jpg',
+  'calculateur-simultaneite': 'assets/corporate/neo-clim-hospitality.jpg',
+  'landing-camp-2027': 'assets/corporate/neo-clim-hospitality.jpg',
+  'neo-kiosk': 'assets/corporate/wind-hybrid-energy.jpg',
+  'inquiry-services': 'assets/corporate/wind-hybrid-energy.jpg',
+  'equipe-engagement': 'assets/corporate/wind-hybrid-energy.jpg'
+};
+
+const CATEGORY_HERO_MEDIA = {
+  solar: 'assets/corporate/solar-microgrid-roof.jpg',
+  climatisation: 'assets/corporate/neo-clim-hospitality.jpg',
+  ev: 'assets/corporate/ev-safecharge-hub.jpg',
+  group: 'assets/corporate/wind-hybrid-energy.jpg'
+};
+
+const AC_HARDWARE_GALLERY = [
+  {
+    src: 'assets/ac-mz/mz-front-angle.webp',
+    caption: {
+      en: 'NEO Clim® MZ Dual-Flow Chassis',
+      fr: 'Châssis Double Flux NEO Clim® MZ',
+      bg: 'Шаси Двоен Поток NEO Clim® MZ',
+      ro: 'Șasiu Dublu-Flux NEO Clim® MZ'
+    }
+  },
+  {
+    src: 'assets/ac-mz/mz-front-closeup.jpg',
+    caption: {
+      en: 'Front Intake & Compressor Housing',
+      fr: 'Grille Frontale & Groupe Inverter',
+      bg: 'Предна Решетка и Инверторен Блок',
+      ro: 'Grilă Frontală & Grup Inverter'
+    }
+  },
+  {
+    src: 'assets/ac-mz/mz-louver-open.webp',
+    caption: {
+      en: 'Motorized Wide-Angle Air Louvers',
+      fr: 'Volets Motorisés Grand Angle',
+      bg: 'Моторизирани Клапи за Въздух',
+      ro: 'Voletă Motorizată Unghi Larg'
+    }
+  },
+  {
+    src: 'assets/ac-mz/mz-top-panel.webp',
+    caption: {
+      en: 'Digital Climate Control Interface',
+      fr: 'Panneau de Contrôle Digital',
+      bg: 'Дигитален Контролен Панел',
+      ro: 'Panou de Control Digital'
+    }
+  },
+  {
+    src: 'assets/ac-mz/mz-rear.webp',
+    caption: {
+      en: 'Rear Dual-Duct Exhaust & Filtration',
+      fr: 'Double Extraction Arrière & Filtres',
+      bg: 'Задно Двойно Отвеждане и Филтри',
+      ro: 'Evacuare Dublă Spate & Filtre'
+    }
+  },
+  {
+    src: 'assets/ac-mz/mz-remote.jpg',
+    caption: {
+      en: 'Handheld Remote Control Unit',
+      fr: 'Télécommande Infrarouge Incluse',
+      bg: 'Дистанционно Управление',
+      ro: 'Telecomandă Inclusă'
+    }
+  }
+];
+
+const NO_HERO_MEDIA_SLUGS = new Set(['blog', 'contact', 'mentions-legales']);
+
+const CHECK_ICON_SVG =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
 export class PagesRouter {
   constructor({ i18n, onNavigateHome, onCategoryTrigger, onOpenAcStudio, onOpenHomeStudio, onOpenParkingStudio, onOpenChargerStudio, onSubpageToggle }) {
     this.i18n = i18n;
@@ -360,9 +452,18 @@ export class PagesRouter {
       ? `
         <section class="sub-section">
           <h3>${escapeHtml(this.ui('highlightsTitle'))}</h3>
-          <ul class="sub-highlights-list">
-            ${highlightsList.map((txt) => `<li>${escapeHtml(txt)}</li>`).join('')}
-          </ul>
+          <div class="sub-highlights-grid">
+            ${highlightsList
+              .map(
+                (txt) => `
+              <div class="sub-highlight-card">
+                <span class="sub-highlight-icon">${CHECK_ICON_SVG}</span>
+                <p>${escapeHtml(txt)}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
         </section>
       `
       : '';
@@ -420,45 +521,68 @@ export class PagesRouter {
     const isAcShowcasePage = ['neo-clim-location', 'neo-clim-solaire', 'landing-camp-2027'].includes(slug);
     const isHomeShowcasePage = ['neo-home', 'neo-all-in-one'].includes(slug);
     const isParkingShowcasePage = ['neo-ombrieres-huwart', 'ombriere-pro'].includes(slug);
-    const isChargerShowcasePage = ['ombriere-aper-recharge-dc', 'recharge-intelligente'].includes(slug);
+    const isChargerShowcasePage = ['safecharge-x1', 'ombriere-aper-recharge-dc', 'recharge-intelligente'].includes(slug);
+
+    const acGalleryHtml = isAcShowcasePage
+      ? `
+        <section class="sub-section">
+          <h3>${escapeHtml(this.ui('galleryTitle'))}</h3>
+          <div class="ac-ref-gallery">
+            ${AC_HARDWARE_GALLERY.map(
+              (item) => `
+              <figure class="ac-ref-item">
+                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(this.t(item.caption))}" loading="lazy" />
+                <figcaption>${escapeHtml(this.t(item.caption))}</figcaption>
+              </figure>
+            `
+            ).join('')}
+          </div>
+        </section>
+      `
+      : '';
+
     const studioBannerHtml = isAcShowcasePage
       ? `
         <section class="sub-ac-studio-banner">
           <div>
+            <span class="eyebrow" style="margin-bottom:8px;">${escapeHtml(this.ui('secondary3dLabel'))}</span>
             <strong>${escapeHtml(this.ui('openAcStudioBannerTitle'))}</strong>
             <span>${escapeHtml(this.ui('openAcStudioBannerDesc'))}</span>
           </div>
-          <button type="button" id="btn-sub-open-ac-studio" class="btn-primary">${escapeHtml(this.ui('openAcStudioBannerBtn'))}</button>
+          <button type="button" id="btn-sub-open-ac-studio" class="btn-secondary">${escapeHtml(this.ui('openAcStudioBannerBtn'))}</button>
         </section>
       `
       : isHomeShowcasePage
       ? `
         <section class="sub-ac-studio-banner">
           <div>
+            <span class="eyebrow" style="margin-bottom:8px;">${escapeHtml(this.ui('secondary3dLabel'))}</span>
             <strong>${escapeHtml(this.ui('openHomeStudioBannerTitle'))}</strong>
             <span>${escapeHtml(this.ui('openHomeStudioBannerDesc'))}</span>
           </div>
-          <button type="button" id="btn-sub-open-home-studio" class="btn-primary">${escapeHtml(this.ui('openHomeStudioBannerBtn'))}</button>
+          <button type="button" id="btn-sub-open-home-studio" class="btn-secondary">${escapeHtml(this.ui('openHomeStudioBannerBtn'))}</button>
         </section>
       `
       : isParkingShowcasePage
       ? `
         <section class="sub-ac-studio-banner">
           <div>
+            <span class="eyebrow" style="margin-bottom:8px;">${escapeHtml(this.ui('secondary3dLabel'))}</span>
             <strong>${escapeHtml(this.ui('openParkingStudioBannerTitle'))}</strong>
             <span>${escapeHtml(this.ui('openParkingStudioBannerDesc'))}</span>
           </div>
-          <button type="button" id="btn-sub-open-parking-studio" class="btn-primary">${escapeHtml(this.ui('openParkingStudioBannerBtn'))}</button>
+          <button type="button" id="btn-sub-open-parking-studio" class="btn-secondary">${escapeHtml(this.ui('openParkingStudioBannerBtn'))}</button>
         </section>
       `
       : isChargerShowcasePage
       ? `
         <section class="sub-ac-studio-banner">
           <div>
+            <span class="eyebrow" style="margin-bottom:8px;">${escapeHtml(this.ui('secondary3dLabel'))}</span>
             <strong>${escapeHtml(this.ui('openChargerStudioBannerTitle'))}</strong>
             <span>${escapeHtml(this.ui('openChargerStudioBannerDesc'))}</span>
           </div>
-          <button type="button" id="btn-sub-open-charger-studio" class="btn-primary">${escapeHtml(this.ui('openChargerStudioBannerBtn'))}</button>
+          <button type="button" id="btn-sub-open-charger-studio" class="btn-secondary">${escapeHtml(this.ui('openChargerStudioBannerBtn'))}</button>
         </section>
       `
       : '';
@@ -472,7 +596,12 @@ export class PagesRouter {
         }
         ${
           page.quoteSubject
-            ? `<a class="btn-secondary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(page.quoteSubject)}">${escapeHtml(this.ui('requestQuote'))}</a>`
+            ? `<a class="btn-primary sub-btn-link" href="mailto:info@smart-city-led.com?subject=${encodeURIComponent(page.quoteSubject)}">${escapeHtml(this.ui('requestQuote'))}</a>`
+            : ''
+        }
+        ${
+          page.category === 'ev'
+            ? `<a class="btn-secondary sub-btn-link" href="portal/">${escapeHtml(this.ui('ctaPortalBtn'))}</a>`
             : ''
         }
         ${
@@ -488,9 +617,66 @@ export class PagesRouter {
       </div>
     `;
 
+    const heroImg = NO_HERO_MEDIA_SLUGS.has(slug)
+      ? null
+      : SLUG_HERO_MEDIA[slug] || CATEGORY_HERO_MEDIA[page.category] || null;
+    const heroCaptionSpec = page.specs?.[0] ? `${this.t(page.specs[0].label)}: ${this.t(page.specs[0].value)}` : '';
+    const heroHtml = heroImg
+      ? `
+        <div class="subpage-hero">
+          <div class="subpage-hero-grid">
+            <div>
+              <span class="stage-badge">${escapeHtml(this.t(page.badge))}</span>
+              <h1>${escapeHtml(this.t(page.title))}</h1>
+              <p class="subpage-subtitle">${escapeHtml(this.t(page.subtitle))}</p>
+              ${actionsHtml}
+            </div>
+            <div class="hero-media-card">
+              <img src="${escapeHtml(heroImg)}" alt="${escapeHtml(this.t(page.title))}" />
+              <div class="hero-media-caption">
+                <span>${escapeHtml(category ? this.t(category.label) : '')}</span>
+                ${heroCaptionSpec ? `<span class="tabular-nums" style="font-weight:700;color:var(--accent-blue);">${escapeHtml(heroCaptionSpec)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+      : `
+        <div class="subpage-hero">
+          <span class="stage-badge">${escapeHtml(this.t(page.badge))}</span>
+          <h1>${escapeHtml(this.t(page.title))}</h1>
+          <p class="subpage-subtitle">${escapeHtml(this.t(page.subtitle))}</p>
+          ${actionsHtml}
+        </div>
+      `;
+
+    const bottomCtaHtml =
+      slug !== 'contact'
+        ? `
+          <section class="sub-bottom-cta">
+            <div>
+              <h3>${escapeHtml(this.ui('ctaTitle'))}</h3>
+              <p>${escapeHtml(this.ui('ctaDesc'))}</p>
+            </div>
+            <div class="sub-bottom-cta-actions">
+              <button type="button" class="btn-primary" data-open-page="contact">${escapeHtml(this.ui('ctaContactBtn'))}</button>
+              <a href="portal/" class="btn-secondary">${escapeHtml(this.ui('ctaPortalBtn'))}</a>
+            </div>
+          </section>
+        `
+        : '';
+
     this.subpageContent.innerHTML = `
       <div class="subpage-topbar">
-        <button type="button" class="btn-back-3d" id="btn-back-to-3d">${escapeHtml(this.ui('backToHome3d'))}</button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-back-3d" id="btn-back-to-3d">${escapeHtml(this.ui('backToHome3d'))}</button>
+          <nav class="subpage-breadcrumb" aria-label="Breadcrumb">
+            <span>${escapeHtml(this.ui('breadcrumbHome'))}</span>
+            ${category ? `<span>/</span><span>${escapeHtml(this.t(category.label))}</span>` : ''}
+            <span>/</span>
+            <strong>${escapeHtml(this.t(page.badge))}</strong>
+          </nav>
+        </div>
         ${category ? `<span class="subpage-cat-pill">${escapeHtml(this.t(category.label))}</span>` : ''}
       </div>
 
@@ -505,19 +691,16 @@ export class PagesRouter {
           : ''
       }
 
-      <div class="subpage-hero">
-        <span class="stage-badge">${escapeHtml(this.t(page.badge))}</span>
-        <h1>${escapeHtml(this.t(page.title))}</h1>
-        <p class="subpage-subtitle">${escapeHtml(this.t(page.subtitle))}</p>
-        ${actionsHtml}
-      </div>
+      ${heroHtml}
 
       ${specsHtml}
-      ${studioBannerHtml}
+      ${acGalleryHtml}
       ${modelsHtml}
       ${highlightsHtml}
       ${interactiveHtml}
       ${faqsHtml}
+      ${studioBannerHtml}
+      ${bottomCtaHtml}
       ${formHtml}
     `;
 

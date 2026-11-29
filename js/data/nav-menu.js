@@ -56,7 +56,14 @@ export const PAGE_UI_LABELS = {
     openParkingStudioBannerBtn: 'Launch 3D Parking Studio',
     openChargerStudioBannerTitle: '360° 3D Anti-Theft 500V EV Charger + 100 kWh Na-ion Battery',
     openChargerStudioBannerDesc: 'Unlock the PIN/QR armored glass copper-protection door, inspect the internal 100 kWh Na-ion storage, and switch Day Solar/Wind vs. Night Na-ion/Grid charging.',
-    openChargerStudioBannerBtn: 'Launch 3D EV Charger'
+    openChargerStudioBannerBtn: 'Launch 3D EV Charger',
+    breadcrumbHome: 'Smart-City-Led.com',
+    galleryTitle: 'Hardware & Field Photography',
+    ctaTitle: 'Need an Engineering Study or Turnkey Quote?',
+    ctaDesc: 'Our French engineering desk and Plovdiv assembly hub deliver complete sizing, APER compliance, and SCADA supervision.',
+    ctaPortalBtn: 'Open SCADA Portal',
+    ctaContactBtn: 'Contact Engineering Desk',
+    secondary3dLabel: 'OPTIONAL 3D VISUALIZATION'
   },
   fr: {
     backToHome3d: '← Retour à Smart-City-Led.com',
@@ -110,7 +117,14 @@ export const PAGE_UI_LABELS = {
     openParkingStudioBannerBtn: 'Ouvrir le Studio Parking 3D',
     openChargerStudioBannerTitle: 'Borne Rapide 500V Anti-Vol Cuivre + Batterie Na-ion 100 kWh 3D 360°',
     openChargerStudioBannerDesc: 'Déverrouillez la porte vitrée PIN/QR protégeant le câble cuivre, explorez le stockage Sodium-Ion 100 kWh et basculez Jour (Solaire/Éolien) / Nuit (Na-ion/Réseau).',
-    openChargerStudioBannerBtn: 'Ouvrir le Studio Borne 3D'
+    openChargerStudioBannerBtn: 'Ouvrir le Studio Borne 3D',
+    breadcrumbHome: 'Smart-City-Led.com',
+    galleryTitle: 'Galerie Technique & Matériel',
+    ctaTitle: 'Besoin d’une Étude Technique ou d’un Devis ?',
+    ctaDesc: 'Notre bureau d’étude en France et notre atelier d’assemblage de Plovdiv assurent le dimensionnement, la conformité APER et la supervision SCADA.',
+    ctaPortalBtn: 'Ouvrir le Portail SCADA',
+    ctaContactBtn: 'Contacter le Bureau d’Étude',
+    secondary3dLabel: 'VISUALISATION 3D OPTIONNELLE'
   },
   bg: {
     backToHome3d: '← Обратно към Smart-City-Led.com',
@@ -164,7 +178,14 @@ export const PAGE_UI_LABELS = {
     openParkingStudioBannerBtn: 'Отвори 3D Паркинг Студио',
     openChargerStudioBannerTitle: '360° 3D Зарядна Станция 500V с PIN/QR Врата и 100 kWh Na-ion Батерия',
     openChargerStudioBannerDesc: 'Отключете защитната врата против кражба на мед, разгледайте вътрешната 100 kWh Na-ion батерия и превключвайте Ден (Солар/Вятър) и Нощ (Na-ion/Мрежа).',
-    openChargerStudioBannerBtn: 'Отвори 3D Зарядна Станция'
+    openChargerStudioBannerBtn: 'Отвори 3D Зарядна Станция',
+    breadcrumbHome: 'Smart-City-Led.com',
+    galleryTitle: 'Техническа Галерия и Оборудване',
+    ctaTitle: 'Нуждаете се от технически проект или оферта?',
+    ctaDesc: 'Нашият инженерен екип във Франция и базата в Пловдив осигуряват проектиране, APER съответствие и SCADA мониторинг.',
+    ctaPortalBtn: 'Отвори SCADA Портала',
+    ctaContactBtn: 'Свържете се с нас',
+    secondary3dLabel: 'ДОПЪЛНИТЕЛНА 3D ВИЗУАЛИЗАЦИЯ'
   },
   ro: {
     backToHome3d: '← Înapoi la Smart-City-Led.com',
@@ -218,7 +239,14 @@ export const PAGE_UI_LABELS = {
     openParkingStudioBannerBtn: 'Deschide Studioul Parcare 3D',
     openChargerStudioBannerTitle: 'Stație Rapidă EV 500V Anti-Furt Cupru + Baterie Na-ion 100 kWh 3D 360°',
     openChargerStudioBannerDesc: 'Deblocați ușa din sticlă PIN/QR ce protejează cablul, inspectați bateria Na-ion de 100 kWh și comutați Zi (Solar/Eolian) / Noapte (Na-ion/Rețea).',
-    openChargerStudioBannerBtn: 'Deschide Studioul Stație 3D'
+    openChargerStudioBannerBtn: 'Deschide Studioul Stație 3D',
+    breadcrumbHome: 'Smart-City-Led.com',
+    galleryTitle: 'Galerie Tehnică & Echipamente',
+    ctaTitle: 'Aveți nevoie de un studiu tehnic sau o ofertă?',
+    ctaDesc: 'Biroul nostru de inginerie din Franța și centrul din Plovdiv asigură dimensionare, conformitate APER și supervizare SCADA.',
+    ctaPortalBtn: 'Deschide Portalul SCADA',
+    ctaContactBtn: 'Contactați Echipa Tehnică',
+    secondary3dLabel: 'VIZUALIZARE 3D OPȚIONALĂ'
   }
 };
 
@@ -229,8 +257,8 @@ export const MENU_CATEGORIES = [
     label: { en: 'Overview', fr: 'Accueil', bg: 'Начало', ro: 'Acasă' },
     items: [
       {
-        type: 'home-studio',
-        target: 'home-studio',
+        type: 'page',
+        slug: 'neo-home',
         highlight: true,
         label: {
           en: 'Smart Solar Home Architecture (Day / Battery / Grid)',
@@ -260,16 +288,6 @@ export const MENU_CATEGORIES = [
           ro: 'Demonstrație 3D Micro-Rețea Solară'
         }
       },
-      {
-        type: 'parking-studio',
-        target: 'parking-studio',
-        label: {
-          en: 'Commercial Supermarket & HUWART Eco-Parking',
-          fr: 'Supermarché & Parking Solaire HUWART',
-          bg: 'Търговски Еко-Паркинг HUWART',
-          ro: 'Supermarket & Parcare Solară HUWART'
-        }
-      },
       { type: 'page', slug: 'neo-ombrieres-huwart', label: { en: 'NEO® HUWART Canopy (APER Law)', fr: 'Neo Ombrières HUWART', bg: 'Neo Сенници HUWART (APER)', ro: 'Copertine NEO® HUWART (APER)' } },
       { type: 'page', slug: 'ombriere-pro', label: { en: 'NEO® Solar Shade Pro', fr: 'NEO Ombrière Pro', bg: 'NEO Соларен Навес Pro', ro: 'Copertină Solară NEO® Pro' } },
       { type: 'page', slug: 'neo-all-in-one', label: { en: 'NEO All In One® Batteries', fr: 'NEO All In One Batteries', bg: 'NEO All In One Батерии', ro: 'Baterii NEO All In One®' } },
@@ -287,18 +305,7 @@ export const MENU_CATEGORIES = [
     badgeKey: 'newBadge',
     label: { en: 'NEO Clim®', fr: 'Neo Climatisation', bg: 'Neo Климатизация', ro: 'Climatizare NEO' },
     items: [
-      {
-        type: 'ac-studio',
-        target: 'ac-studio',
-        highlight: true,
-        label: {
-          en: 'NEO Clim® MZ Technical Viewer (Cool / Heat)',
-          fr: 'Visualiseur Technique Clim MZ (Froid / Chaud)',
-          bg: 'Технически Преглед Clim MZ (Студ / Топло)',
-          ro: 'Vizualizator Tehnic Clim MZ (Rece / Cald)'
-        }
-      },
-      { type: 'page', slug: 'neo-clim-location', label: { en: 'NEO Clim Rental', fr: 'Neo Clim Location', bg: 'Neo Климатици под Наем', ro: 'Închiriere NEO Clim' } },
+      { type: 'page', slug: 'neo-clim-location', highlight: true, label: { en: 'NEO Clim Rental (Season 2027)', fr: 'Neo Clim Location (Saison 2027)', bg: 'Neo Климатици под Наем (2027)', ro: 'Închiriere NEO Clim (Sezon 2027)' } },
       { type: 'page', slug: 'neo-clim-solaire', label: { en: 'NEO Solar Air Conditioning', fr: 'Neo Clim Solaire', bg: 'Neo Соларна Климатизация', ro: 'Climatizare Solară NEO' } },
       { type: 'page', slug: 'zephyr-cooler', label: { en: 'ZEPHYR Sun Cooler®', fr: 'ZEPHYR Sun Cooler®', bg: 'ZEPHYR Sun Cooler® (Без фреон)', ro: 'ZEPHYR Sun Cooler®' } },
       { type: 'page', slug: 'calculateur-simultaneite', label: { en: 'Simultaneity Calculator', fr: 'Calculateur Simultanéité', bg: 'Калкулатор Едновременност', ro: 'Calculator Simultaneitate' } },
@@ -311,14 +318,14 @@ export const MENU_CATEGORIES = [
     label: { en: 'EV Charging', fr: 'Bornes VE', bg: 'Зарядни Станции', ro: 'Stații EV' },
     items: [
       {
-        type: 'charger-studio',
-        target: 'charger-studio',
+        type: 'page',
+        slug: 'safecharge-x1',
         highlight: true,
         label: {
-          en: 'SafeCharge X1 — 500V DC & 100 kWh Na-ion Specs',
-          fr: 'SafeCharge X1 — Borne 500V & Batterie Na-ion 100 kWh',
-          bg: 'SafeCharge X1 — Станция 500V & 100 kWh Na-ion',
-          ro: 'SafeCharge X1 — Stație 500V & Baterie Na-ion 100 kWh'
+          en: 'NEO® SafeCharge X1 — 500V DC & 100 kWh Na-ion',
+          fr: 'NEO® SafeCharge X1 — 500V DC & Na-ion 100 kWh',
+          bg: 'NEO® SafeCharge X1 — 500V DC & 100 kWh Na-ion',
+          ro: 'NEO® SafeCharge X1 — 500V DC & Na-ion 100 kWh'
         }
       },
       { type: 'page', slug: 'ombriere-aper-recharge-dc', label: { en: 'APER Solar Canopy 80 kW DC', fr: 'Ombrière APER Recharge DC', bg: 'Соларен Навес APER 80 kW DC', ro: 'Copertină APER Încărcare DC' } },
@@ -333,8 +340,8 @@ export const MENU_CATEGORIES = [
     label: { en: 'R&D Engineering', fr: 'Ingénierie R&D', bg: 'Инженеринг R&D', ro: 'Inginerie R&D' },
     items: [
       {
-        type: 'charger-studio',
-        target: 'charger-studio',
+        type: 'page',
+        slug: 'safecharge-x1',
         highlight: true,
         label: {
           en: 'NEO® SafeCharge X1 — 60 kW + 100 kWh Na-ion',

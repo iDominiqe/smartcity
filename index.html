@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -49,6 +49,11 @@
       <nav class="corp-nav" id="main-nav-list" aria-label="Main navigation"></nav>
 
       <div class="corp-header-actions">
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-set-theme="white" aria-pressed="false" data-i18n="themeWhite">White</button>
+          <button type="button" class="theme-btn active" data-set-theme="light" aria-pressed="true" data-i18n="themeLight">Light</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+        </div>
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
@@ -160,6 +165,7 @@
                 60–80 kW direct DC/DC fast chargers paired with 100 kWh Sodium-Ion storage, Nayax contactless payment, and 24/7 acoustic/vibration/cable-loop protection.
               </p>
               <div class="division-links">
+                <button type="button" class="link-pill" data-open-page="safecharge-x1">SafeCharge X1</button>
                 <button type="button" class="link-pill" data-open-page="ombriere-aper-recharge-dc" data-i18n="div2Btn1">APER 80 kW DC Canopy</button>
                 <button type="button" class="link-pill" data-open-page="recharge-intelligente" data-i18n="div2Btn2">Smart RSO Charging</button>
                 <a href="portal/" class="link-pill" data-i18n="div2Btn3">SCADA Fleet Portal</a>
@@ -209,7 +215,7 @@
     <section class="corp-section dark-band">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.35);" data-i18n="capEyebrow">TECHNICAL &amp; REGULATORY ADVANTAGES</span>
+          <span class="eyebrow" data-i18n="capEyebrow">TECHNICAL &amp; REGULATORY ADVANTAGES</span>
           <h2 data-i18n="capTitle">Engineered for Grid Autonomy, Compliance &amp; Asset Security</h2>
           <p data-i18n="capSubtitle">
             Every installation is backed by structural engineering notes, direct DC efficiency, and continuous remote telemetry.

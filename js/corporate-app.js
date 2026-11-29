@@ -7,6 +7,9 @@ const CORP_COPY = {
     utilCityDemo: '3D Solar Microgrid Demo',
     brandTag: 'SOLAR · EV CHARGING · CLIMATE',
     portalBtn: 'Client Portal',
+    themeWhite: 'White',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     heroEyebrow: 'EUROPEAN CLEAN ENERGY & INFRASTRUCTURE ENGINEERING',
     heroTitle: 'Autonomous Solar Microgrids, APER Carports & Protected EV Infrastructure',
     heroSubtitle:
@@ -109,6 +112,9 @@ const CORP_COPY = {
     utilCityDemo: 'Démo 3D Micro-Réseau Solaire',
     brandTag: 'SOLAIRE · BORNES VE · CLIMATISATION',
     portalBtn: 'Portail Client',
+    themeWhite: 'Blanc',
+    themeLight: 'Clair',
+    themeDark: 'Sombre',
     heroEyebrow: 'INGÉNIERIE EUROPÉENNE ÉNERGIE SOLAIRE & INFRASTRUCTURES',
     heroTitle: 'Ombrières Solaires APER, Bornes DC Protégées & Micro-Réseaux Autonomes',
     heroSubtitle:
@@ -211,6 +217,9 @@ const CORP_COPY = {
     utilCityDemo: '3D Соларна Демонстрация',
     brandTag: 'СОЛАР · ЗАРЯДНИ СТАНЦИИ · КЛИМАТ',
     portalBtn: 'Клиентски Портал',
+    themeWhite: 'Бяла',
+    themeLight: 'Светла',
+    themeDark: 'Тъмна',
     heroEyebrow: 'ЕВРОПЕЙСКИ ИНЖЕНЕРИНГ ЗА СОЛАРНИ И ЕНЕРГИЙНИ ИНФРАСТРУКТУРИ',
     heroTitle: 'Автономни Соларни Микромрежи, Паркинг Навеси APER и Защитени EV Станции',
     heroSubtitle:
@@ -313,6 +322,9 @@ const CORP_COPY = {
     utilCityDemo: 'Demo 3D Micro-Rețea Solară',
     brandTag: 'SOLAR · STAȚII EV · CLIMATIZARE',
     portalBtn: 'Portal Client',
+    themeWhite: 'Albă',
+    themeLight: 'Deschisă',
+    themeDark: 'Întunecată',
     heroEyebrow: 'INGINERIE EUROPEANĂ ENERGIE SOLARĂ & INFRASTRUCTURĂ',
     heroTitle: 'Micro-Rețele Solare Autonome, Copertine APER & Infrastructură EV Protejată',
     heroSubtitle:
@@ -448,7 +460,35 @@ class CorporateI18n {
   }
 }
 
+const VALID_THEMES = ['white', 'light', 'dark'];
+const THEME_COLORS = {
+  white: '#ffffff',
+  light: '#0f172a',
+  dark: '#020617'
+};
+
+function applySiteTheme(theme) {
+  const safeTheme = VALID_THEMES.includes(theme) ? theme : 'light';
+  document.documentElement.setAttribute('data-theme', safeTheme);
+  localStorage.setItem('scl_theme', safeTheme);
+  localStorage.setItem('scl_portal_theme', safeTheme);
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', THEME_COLORS[safeTheme]);
+  }
+
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    const active = btn.getAttribute('data-set-theme') === safeTheme;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 function initCorporateApp() {
+  const savedTheme = localStorage.getItem('scl_theme') || localStorage.getItem('scl_portal_theme') || 'light';
+  applySiteTheme(savedTheme);
+
   const i18n = new CorporateI18n('en');
   i18n.applyToDOM();
 
@@ -485,6 +525,12 @@ function initCorporateApp() {
     btn.addEventListener('click', () => {
       i18n.setLanguage(btn.getAttribute('data-lang'));
       updateCalculator();
+    });
+  });
+
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applySiteTheme(btn.getAttribute('data-set-theme'));
     });
   });
 

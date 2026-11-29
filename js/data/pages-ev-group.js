@@ -1,4 +1,95 @@
 ﻿export const EV_AND_GROUP_PAGES = {
+  'safecharge-x1': {
+    category: 'ev',
+    badge: {
+      en: '500V DC · 100 KWH NA-ION · ANTI-THEFT',
+      fr: '500V DC · NA-ION 100 KWH · ANTI-VOL',
+      bg: '500V DC · 100 KWH NA-ION · АНТИ-КРАЖБА',
+      ro: '500V DC · 100 KWH NA-ION · ANTI-FURT'
+    },
+    title: {
+      en: 'NEO® SafeCharge X1 — 60 kW DC Fast Charger & 100 kWh Na-ion Storage',
+      fr: 'NEO® SafeCharge X1 — Borne Rapide 60 kW DC & Batterie Na-ion 100 kWh Anti-Vol',
+      bg: 'NEO® SafeCharge X1 — Бърза Зарядна Станция 60 kW DC и 100 kWh Na-ion Батерия',
+      ro: 'NEO® SafeCharge X1 — Stație Rapidă 60 kW DC & Stocare Na-ion 100 kWh'
+    },
+    subtitle: {
+      en: 'Armored industrial EV fast charger engineered for commercial parking hubs, fleets, and remote sites — featuring a PIN/QR-locked armored glass copper-protection bay, Sodium-Ion energy buffer, and 24/7 SCADA security telemetry.',
+      fr: 'Borne de recharge rapide DC industrielle conçue pour parkings commerciaux, flottes et sites isolés : porte vitrée blindée PIN/QR anti-vol de cuivre, tampon Sodium-Ion 100 kWh et télémétrie SCADA 24/7.',
+      bg: 'Индустриална бърза зарядна станция за търговски паркинги и автопаркове с бронирана PIN/QR врата против кражба на мед, буферна Na-ion батерия 100 kWh и 24/7 SCADA телеметрия.',
+      ro: 'Stație de încărcare rapidă DC industrială pentru parcări comerciale și flote: ușă blindată cu PIN/QR anti-furt cupru, tampon Na-ion 100 kWh și telemetrie SCADA 24/7.'
+    },
+    specs: [
+      { label: { en: 'DC Fast Output', fr: 'Puissance DC', bg: 'DC Мощност', ro: 'Putere DC Rapidă' }, value: '60 kW · 500V Direct DC' },
+      { label: { en: 'Buffer Battery', fr: 'Batterie Tampon', bg: 'Буферна Батерия', ro: 'Baterie Tampon' }, value: '100 kWh Sodium-Ion (Na-ion)' },
+      { label: { en: 'Copper Protection', fr: 'Protection Cuivre', bg: 'Защита на кабела', ro: 'Protecție Cupru' }, value: 'PIN / QR Armored Glass Door' },
+      { label: { en: 'Anti-Theft Telemetry', fr: 'Capteurs Anti-Vol', bg: 'Сензори за сигурност', ro: 'Telemetrie Anti-Furt' }, value: 'HF Grinder · 3-Axis Vib · Loop' },
+      { label: { en: 'Payment Terminal', fr: 'Terminal Paiement', bg: 'Плащане', ro: 'Plată Contactless' }, value: 'Nayax Contactless · OCPP' },
+      { label: { en: 'Remote Supervision', fr: 'Supervision', bg: 'Наблюдение', ro: 'Supervizare' }, value: '4G LTE / Wi-Fi SCADA Portal' }
+    ],
+    highlights: {
+      en: [
+        'PIN/QR-locked armored glass bay physically encloses the high-value copper CCS2 cable when idle, defeating rapid angle-grinder cable theft.',
+        'Continuous SCADA telemetry tracks cable loop resistance (0.38 Ohm baseline), HF acoustic grinder signatures, door tamper contacts, and 3-axis shock sensors in real time.',
+        'Integrated 100 kWh Sodium-Ion thermal-safe battery stores daytime Solar PV / Wind generation and delivers 60 kW DC fast charging even on constrained 22 kVA grid connections.',
+        'Seamless supervision in the Client SCADA Portal with instant OPERATOR / ADMIN alarm triage, WebSocket push alerts, and multi-site fleet grouping.'
+      ],
+      fr: [
+        'Compartiment vitré blindé déverrouillé par PIN/QR protégeant physiquement le câble CCS2 en cuivre hors session de charge.',
+        'Télémétrie anti-vol continue : contrôle de résistance de boucle câble (0,38 Ohm), détection acoustique HF de disqueuse, capteur d’ouverture et accéléromètre 3 axes.',
+        'Stockage Sodium-Ion 100 kWh sûr thermiquement pour stocker la production solaire/éolienne de jour et délivrer 60 kW DC même sur raccordement réseau limité.',
+        'Supervision directe dans le Portail SCADA Client avec gestion des alertes temps réel et historique de télémétrie par station.'
+      ],
+      bg: [
+        'Брониран стъклен отсек с PIN/QR заключване физически защитава скъпия меден CCS2 кабел извън времето на зареждане.',
+        'Непрекъсната SCADA телеметрия следи съпротивлението на кабелната верига, високочестотен звук от ъглошлайф, отваряне на вратата и вибрации.',
+        'Вградена термично устойчива батерия Sodium-Ion 100 kWh съхранява дневната соларна или вятърна енергия за 60 kW бързо зареждане без скъп мрежов капацитет.',
+        'Директно управление и аларми в реално време през клиентския SCADA портал.'
+      ],
+      ro: [
+        'Compartimentul din sticlă blindată blocat prin PIN/QR protejează fizic cablul CCS2 din cupru când stația nu este utilizată.',
+        'Telemetria SCADA monitorizează continuu bucla cablului, semnătura acustică HF de polizor unghiular, contactul ușii și vibrațiile pe 3 axe.',
+        'Bateria integrată Sodium-Ion de 100 kWh stochează energia solară/eoliană din timpul zilei și oferă încărcare rapidă la 60 kW DC fără branșament industrial costisitor.',
+        'Supervizare completă în Portalul SCADA Client cu alerte instantanee și jurnal de evenimente.'
+      ]
+    },
+    faqs: [
+      {
+        q: {
+          en: 'How does SafeCharge X1 stop EV charger cable theft?',
+          fr: 'Comment SafeCharge X1 empêche-t-il le vol des câbles de recharge ?',
+          bg: 'Как SafeCharge X1 предотвратява кражбата на зарядни кабели?',
+          ro: 'Cum previne SafeCharge X1 furtul cablurilor de încărcare?'
+        },
+        a: {
+          en: 'Between charging sessions the CCS2 cable stays locked behind an armored glass door opened only via driver PIN, Nayax tap, or QR code. Any forced opening, HF cutting signature, or resistance break triggers an immediate SCADA ALARM.',
+          fr: 'Entre chaque session, le câble reste verrouillé derrière une porte vitrée blindée accessible uniquement par code PIN, QR ou paiement sans contact. Toute tentative de coupe ou effraction déclenche une alarme SCADA immédiate.',
+          bg: 'Между сесиите кабелът остава заключен зад бронирана стъклена врата, която се отваря с PIN/QR или плащане. Всеки опит за срязване или удар задейства мигновена SCADA аларма.',
+          ro: 'Între sesiuni cablul rămâne încuiat în spatele ușii din sticlă blindată, deblocată doar prin PIN/QR sau plată. Orice tentativă de tăiere declanșează instantaneu o alarmă SCADA.'
+        }
+      },
+      {
+        q: {
+          en: 'Why Sodium-Ion (Na-ion) 100 kWh instead of standard Lithium batteries?',
+          fr: 'Pourquoi choisir une batterie Sodium-Ion (Na-ion) 100 kWh ?',
+          bg: 'Защо Sodium-Ion (Na-ion) 100 kWh вместо стандартна литиева батерия?',
+          ro: 'De ce baterie Sodium-Ion (Na-ion) 100 kWh?'
+        },
+        a: {
+          en: 'Sodium-Ion chemistry offers superior thermal stability outdoors, wide winter/summer operating tolerance, zero cobalt dependency, and high cycle durability for daily fast-charging buffers.',
+          fr: 'La chimie Sodium-Ion offre une excellente stabilité thermique en extérieur, une large plage de température, zéro cobalt et une grande longévité de cyclage.',
+          bg: 'Na-ion технологията осигурява висока термична стабилност на открито, работа при ниски зимни температури, липса на кобалт и дълъг експлоатационен ресурс.',
+          ro: 'Tehnologia Sodium-Ion oferă stabilitate termică superioară la exterior, toleranță extinsă la temperaturi extreme și durată mare de viață la ciclare.'
+        }
+      }
+    ],
+    links: [
+      { type: 'page', target: 'ombriere-aper-recharge-dc', labelKey: 'relatedLaw' },
+      { type: 'page', target: 'decryptage-loi-aper', labelKey: 'docsTitle' }
+    ],
+    quoteSubject: 'Demande de prix NEO SafeCharge X1 60 kW + 100 kWh Na-ion'
+  },
+
   'ombriere-aper-recharge-dc': {
     category: 'ev',
     badge: { en: '100% OFF-GRID DC', fr: '100 % HORS RÉSEAU DC', bg: '100% АВТОНОМНО DC', ro: '100% OFF-GRID DC' },
