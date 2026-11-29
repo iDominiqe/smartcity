@@ -6,7 +6,66 @@ import { ScrollDirector } from './scroll-director.js';
 import { PagesRouter } from './pages-router.js';
 import { getDevicePerfTier } from './utils/webgl-memory.js';
 
+const VALID_DEMO_THEMES = ['white', 'light', 'dark'];
+const DEMO_THEME_COLORS = { white: '#ffffff', light: '#0f172a', dark: '#0c1017' };
+
+function applyDemoTheme(theme) {
+  const safe = VALID_DEMO_THEMES.includes(theme) ? theme : 'light';
+  document.documentElement.setAttribute('data-theme', safe);
+  localStorage.setItem('scl_theme', safe);
+  localStorage.setItem('scl_portal_theme', safe);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', DEMO_THEME_COLORS[safe]);
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    const active = btn.getAttribute('data-set-theme') === safe;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function setPreloaderProgress(pct, label) {
+  const fill = document.getElementById('preloader-bar-fill');
+  const pctEl = document.getElementById('preloader-pct');
+  const statusEl = document.getElementById('preloader-status');
+  if (fill) fill.style.width = `${pct}%`;
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (statusEl && label) statusEl.textContent = label;
+}
+
+function finishPreloader() {
+  const overlay = document.getElementById('scene-preloader');
+  if (!overlay) return;
+  overlay.classList.add('is-done');
+  window.setTimeout(() => overlay.remove(), 380);
+}
+
+function scheduleStudioModulePrefetch() {
+  const modules = [
+    'js/ac-studio-3d.js',
+    'js/home-studio-3d.js',
+    'js/parking-studio-3d.js',
+    'js/charger-studio-3d.js'
+  ];
+  const run = () => {
+    modules.forEach((m) => {
+      fetch(m, { cache: 'force-cache', priority: 'low' }).catch(() => null);
+    });
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(run, { timeout: 3000 });
+  } else {
+    window.setTimeout(run, 1800);
+  }
+}
+
 function initApp() {
+  applyDemoTheme(localStorage.getItem('scl_theme') || localStorage.getItem('scl_portal_theme') || 'light');
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => applyDemoTheme(btn.getAttribute('data-set-theme')));
+  });
+
+  setPreloaderProgress(20, 'WebGL Renderer Initializing…');
+
   const i18n = new I18nManager('en');
   i18n.applyToDOM();
 
@@ -26,6 +85,8 @@ function initApp() {
     });
   } catch (err) {
     console.error('WebGL initialization failed:', err);
+    setPreloaderProgress(100, 'WebGL unavailable in this browser.');
+    window.setTimeout(finishPreloader, 1200);
     return;
   }
 
@@ -58,11 +119,15 @@ function initApp() {
   controls.target.set(-14, 6.6, -5.5);
 
   // Build procedural 3D world
+  setPreloaderProgress(55, 'Building 3D Microgrid & Assets…');
   const world = buildSmartCityWorld(scene);
   if (world.dirLight?.shadow && perfTier.shadowMapSize !== 2048) {
     world.dirLight.shadow.mapSize.set(perfTier.shadowMapSize, perfTier.shadowMapSize);
   }
   const director = new ScrollDirector(scene, camera, world, i18n);
+
+  setPreloaderProgress(85, 'Compiling WebGL Shaders…');
+  renderer.compile(scene, camera);
 
   // ---------------------------------------------------------------------------
   // 2. SCROLL CALCULATION MAPPED TO STORY TRACK
@@ -571,6 +636,12 @@ function initApp() {
     }
     renderer.render(scene, camera);
   }
+
+  // Render first frame synchronously, complete preloader, and prefetch secondary 3D studios
+  renderer.render(scene, camera);
+  setPreloaderProgress(100, '3D Scene Ready');
+  finishPreloader();
+  scheduleStudioModulePrefetch();
 
   if (!isCityHibernated) {
     cityRafId = requestAnimationFrame(animate);

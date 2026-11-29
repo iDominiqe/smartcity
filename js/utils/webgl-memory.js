@@ -14,7 +14,7 @@ export function getDevicePerfTier() {
   return {
     isMobile,
     isTablet,
-    maxPixelRatio: isMobile ? Math.min(dpr, 1.35) : isTablet ? Math.min(dpr, 1.6) : Math.min(dpr, 2.0),
+    maxPixelRatio: isMobile ? Math.min(dpr, 1.25) : isTablet ? Math.min(dpr, 1.5) : Math.min(dpr, 1.75),
     shadowMapSize: isMobile ? 1024 : 2048
   };
 }

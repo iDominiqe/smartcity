@@ -5,6 +5,8 @@ import {
   ASSET_ICONS,
   esc,
   renderAlertRow,
+  renderFleetDigitalTwinMap,
+  renderKpiSparkline,
   renderStationCard,
   renderStationDetail
 } from './ui-components.js';
@@ -29,6 +31,7 @@ const state = {
   theme: resolveInitialTheme(),
   route: 'dashboard', // 'dashboard' | 'station' | 'locations' | 'alerts' | 'users'
   selectedStationId: null,
+  twinFocusId: null,
   assetFilter: 'ALL',
   alertStatusFilter: 'ALL',
   stations: [],
@@ -460,26 +463,48 @@ function renderCurrentView() {
   container.innerHTML = `
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">${esc(t('kpiTotal'))}</div>
-        <div class="kpi-val">${totalCount}</div>
+        <div class="kpi-head-row">
+          <div>
+            <div class="kpi-label">${esc(t('kpiTotal'))}</div>
+            <div class="kpi-val">${totalCount}</div>
+          </div>
+          ${renderKpiSparkline([2, 3, 3, 4, 4, 5, Math.max(1, totalCount), Math.max(1, totalCount)], 'var(--accent-cyan)')}
+        </div>
         <div class="kpi-sub">${state.locations.length} ${esc(t('locationsTitle'))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${esc(t('kpiOnline'))}</div>
-        <div class="kpi-val" style="color:var(--accent-emerald)">${onlineCount} / ${totalCount}</div>
+        <div class="kpi-head-row">
+          <div>
+            <div class="kpi-label">${esc(t('kpiOnline'))}</div>
+            <div class="kpi-val" style="color:var(--accent-emerald)">${onlineCount} / ${totalCount}</div>
+          </div>
+          ${renderKpiSparkline([60, 75, 80, 90, 88, 95, 98, totalCount ? Math.round((onlineCount / totalCount) * 100) : 100], 'var(--accent-emerald)')}
+        </div>
         <div class="kpi-sub">Heartbeat Watchdog</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${esc(t('kpiAlerts'))}</div>
-        <div class="kpi-val" style="color:${alertCount > 0 ? 'var(--accent-red)' : 'var(--accent-cyan)'}">${alertCount}</div>
+        <div class="kpi-head-row">
+          <div>
+            <div class="kpi-label">${esc(t('kpiAlerts'))}</div>
+            <div class="kpi-val" style="color:${alertCount > 0 ? 'var(--accent-red)' : 'var(--accent-cyan)'}">${alertCount}</div>
+          </div>
+          ${renderKpiSparkline([1, 2, 1, 0, 1, 2, alertCount + 1, alertCount], alertCount > 0 ? 'var(--accent-red)' : 'var(--accent-cyan)')}
+        </div>
         <div class="kpi-sub">${state.alerts.filter((a) => a.status === 'OPEN').length} OPEN</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${esc(t('kpiPower'))}</div>
-        <div class="kpi-val" style="color:var(--accent-cyan)">${totalPowerKw.toFixed(1)} kW</div>
+        <div class="kpi-head-row">
+          <div>
+            <div class="kpi-label">${esc(t('kpiPower'))}</div>
+            <div class="kpi-val" style="color:var(--accent-orange)">${totalPowerKw.toFixed(1)} kW</div>
+          </div>
+          ${renderKpiSparkline([24, 38, 45, 52, 64, 58, 72, Math.max(12, Math.round(totalPowerKw))], 'var(--accent-orange)')}
+        </div>
         <div class="kpi-sub">Smart-City-Led Live</div>
       </div>
     </section>
+
+    ${renderFleetDigitalTwinMap(filteredStations, state.twinFocusId, t)}
 
     <div class="filter-bar">
       <div class="pill-tabs">
@@ -506,6 +531,13 @@ function renderCurrentView() {
   container.querySelectorAll('[data-filter-type]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.assetFilter = btn.dataset.filterType;
+      renderCurrentView();
+    });
+  });
+
+  container.querySelectorAll('[data-twin-select]').forEach((nodeEl) => {
+    nodeEl.addEventListener('click', () => {
+      state.twinFocusId = nodeEl.dataset.twinSelect;
       renderCurrentView();
     });
   });

@@ -1,4 +1,5 @@
 import { MENU_CATEGORIES, PAGE_UI_LABELS, getMenuCategoryForSlug } from './data/nav-menu.js';
+import { renderSubpageTelemetryRibbon } from './digital-twin.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -531,7 +532,7 @@ export class PagesRouter {
             ${AC_HARDWARE_GALLERY.map(
               (item) => `
               <figure class="ac-ref-item">
-                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(this.t(item.caption))}" loading="lazy" />
+                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(this.t(item.caption))}" loading="lazy" decoding="async" />
                 <figcaption>${escapeHtml(this.t(item.caption))}</figcaption>
               </figure>
             `
@@ -632,7 +633,7 @@ export class PagesRouter {
               ${actionsHtml}
             </div>
             <div class="hero-media-card">
-              <img src="${escapeHtml(heroImg)}" alt="${escapeHtml(this.t(page.title))}" />
+              <img src="${escapeHtml(heroImg)}" alt="${escapeHtml(this.t(page.title))}" decoding="async" />
               <div class="hero-media-caption">
                 <span>${escapeHtml(category ? this.t(category.label) : '')}</span>
                 ${heroCaptionSpec ? `<span class="tabular-nums" style="font-weight:700;color:var(--accent-blue);">${escapeHtml(heroCaptionSpec)}</span>` : ''}
@@ -666,6 +667,11 @@ export class PagesRouter {
         `
         : '';
 
+    const telemetryRibbonHtml =
+      slug !== 'mentions-legales'
+        ? renderSubpageTelemetryRibbon(page.category, slug, heroCaptionSpec)
+        : '';
+
     this.subpageContent.innerHTML = `
       <div class="subpage-topbar">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -692,6 +698,7 @@ export class PagesRouter {
       }
 
       ${heroHtml}
+      ${telemetryRibbonHtml}
 
       ${specsHtml}
       ${acGalleryHtml}

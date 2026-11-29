@@ -1,4 +1,33 @@
 import { PagesRouter } from './pages-router.js';
+import { renderHeroDigitalTwin } from './digital-twin.js';
+import { init3DPreloader } from './preload-3d.js';
+
+const PRELOAD_LABELS = {
+  en: {
+    idle: '3D Engine: Standby',
+    loading: '3D Engine: Preloading',
+    ready: '3D Engine: Preloaded & Ready',
+    deferred: '3D Engine: On-Demand (Data Saver)'
+  },
+  fr: {
+    idle: 'Moteur 3D : En attente',
+    loading: 'Moteur 3D : Préchargement',
+    ready: 'Moteur 3D : Préchargé & Prêt',
+    deferred: 'Moteur 3D : À la demande'
+  },
+  bg: {
+    idle: '3D Двигател: В готовност',
+    loading: '3D Двигател: Предзареждане',
+    ready: '3D Двигател: Предзареден и Готов',
+    deferred: '3D Двигател: При отваряне'
+  },
+  ro: {
+    idle: 'Motor 3D: Pregătire',
+    loading: 'Motor 3D: Preîncărcare',
+    ready: 'Motor 3D: Preîncărcat & Gata',
+    deferred: 'Motor 3D: La cerere'
+  }
+};
 
 const CORP_COPY = {
   en: {
@@ -492,6 +521,30 @@ function initCorporateApp() {
   const i18n = new CorporateI18n('en');
   i18n.applyToDOM();
 
+  const heroTwinStage = document.getElementById('hero-twin-stage');
+  if (heroTwinStage) {
+    renderHeroDigitalTwin(heroTwinStage, i18n.lang);
+  }
+
+  let lastPreloadStatus = { state: 'idle', percent: 0 };
+  const preloadStatusEl = document.getElementById('preload-3d-status');
+  function updatePreloadBadge() {
+    if (!preloadStatusEl) return;
+    const labels = PRELOAD_LABELS[i18n.lang] || PRELOAD_LABELS.en;
+    const baseText = labels[lastPreloadStatus.state] || labels.idle;
+    preloadStatusEl.textContent =
+      lastPreloadStatus.state === 'loading' && lastPreloadStatus.percent > 0
+        ? `${baseText} (${lastPreloadStatus.percent}%)`
+        : baseText;
+  }
+
+  init3DPreloader({
+    onStatusChange: (status) => {
+      lastPreloadStatus = status;
+      updatePreloadBadge();
+    }
+  });
+
   const corpMain = document.getElementById('corporate-main');
 
   const pagesRouter = new PagesRouter({
@@ -536,6 +589,11 @@ function initCorporateApp() {
 
   i18n.onChange(() => {
     pagesRouter.renderMenus();
+    if (heroTwinStage) {
+      const currentScenario = heroTwinStage.querySelector('.twin-stage')?.dataset.activeScenario || 'solar';
+      renderHeroDigitalTwin(heroTwinStage, i18n.lang, currentScenario);
+    }
+    updatePreloadBadge();
     if (pagesRouter.activeSlug) {
       pagesRouter.renderSubpage(pagesRouter.activeSlug);
     }

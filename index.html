@@ -9,6 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/corporate.css" />
 </head>
@@ -115,10 +116,13 @@
         </div>
 
         <div class="hero-media-card">
-          <img src="assets/corporate/hero-solar-canopy.jpg" alt="NEO HUWART Commercial Solar Photovoltaic Canopy" fetchpriority="high" />
+          <div id="hero-twin-stage"></div>
           <div class="hero-media-caption">
             <span data-i18n="heroCaption">NEO® HUWART Commercial Photovoltaic Canopy — APER &amp; Huwart Law Compliant</span>
-            <a href="#page/neo-ombrieres-huwart" data-open-page="neo-ombrieres-huwart" data-i18n="heroCaptionLink">View APER Canopy Specs →</a>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <a href="#page/neo-ombrieres-huwart" data-open-page="neo-ombrieres-huwart" data-i18n="heroCaptionLink">View APER Canopy Specs →</a>
+              <a href="city-demo.html" data-i18n="utilCityDemo">3D Solar Microgrid Demo</a>
+            </div>
           </div>
         </div>
       </div>
@@ -138,7 +142,7 @@
         <div class="divisions-grid">
           <article class="division-card">
             <div class="division-img-wrap">
-              <img src="assets/corporate/solar-microgrid-roof.jpg" alt="Commercial Bifacial Rooftop Solar Microgrid" loading="lazy" />
+              <img src="assets/corporate/solar-microgrid-roof.jpg" alt="Commercial Bifacial Rooftop Solar Microgrid" loading="lazy" decoding="async" />
             </div>
             <div class="division-body">
               <span class="division-kicker" data-i18n="div1Kicker">DIVISION 01 · SOLAR &amp; APER LAW</span>
@@ -156,7 +160,7 @@
 
           <article class="division-card">
             <div class="division-img-wrap">
-              <img src="assets/corporate/ev-safecharge-hub.jpg" alt="SafeCharge X1 500V DC Fast EV Charger and Na-ion Battery" loading="lazy" />
+              <img src="assets/corporate/ev-safecharge-hub.jpg" alt="SafeCharge X1 500V DC Fast EV Charger and Na-ion Battery" loading="lazy" decoding="async" />
             </div>
             <div class="division-body">
               <span class="division-kicker" data-i18n="div2Kicker">DIVISION 02 · EV INFRASTRUCTURE</span>
@@ -175,7 +179,7 @@
 
           <article class="division-card">
             <div class="division-img-wrap">
-              <img src="assets/corporate/neo-clim-hospitality.jpg" alt="NEO Clim Solar Air Conditioning and ZEPHYR Shading" loading="lazy" />
+              <img src="assets/corporate/neo-clim-hospitality.jpg" alt="NEO Clim Solar Air Conditioning and ZEPHYR Shading" loading="lazy" decoding="async" />
             </div>
             <div class="division-body">
               <span class="division-kicker" data-i18n="div3Kicker">DIVISION 03 · NEO CLIM® &amp; ZEPHYR</span>
@@ -193,7 +197,7 @@
 
           <article class="division-card">
             <div class="division-img-wrap">
-              <img src="assets/corporate/wind-hybrid-energy.jpg" alt="Hybrid Vertical Wind Turbine and Commercial Solar Array" loading="lazy" />
+              <img src="assets/corporate/wind-hybrid-energy.jpg" alt="Hybrid Vertical Wind Turbine and Commercial Solar Array" loading="lazy" decoding="async" />
             </div>
             <div class="division-body">
               <span class="division-kicker" data-i18n="div4Kicker">DIVISION 04 · HYBRID MICROGRIDS</span>
@@ -269,12 +273,18 @@
           <div>
             <span class="eyebrow" data-i18n="secDemoEyebrow">SECONDARY VISUAL DEMONSTRATION</span>
             <h2 style="margin:10px 0;" data-i18n="secDemoTitle">Interactive 3D Solar Microgrid &amp; City Showcase</h2>
-            <p style="margin:0 0 18px;color:var(--text-secondary);" data-i18n="secDemoDesc">
+            <p style="margin:0 0 14px;color:var(--text-secondary);" data-i18n="secDemoDesc">
               For presentations and municipal workshops, our interactive 3D diorama illustrates daytime PV generation, EV canopy charging, and evening battery dispatch.
             </p>
-            <a href="city-demo.html" class="btn-corp-secondary" data-i18n="secDemoBtn">Open Secondary 3D City Demo →</a>
+            <div class="preload-pill">
+              <span class="pulse-dot is-online"></span>
+              <span id="preload-3d-status">3D Engine: Preparing Assets…</span>
+            </div>
+            <div>
+              <a href="city-demo.html" class="btn-corp-secondary" data-i18n="secDemoBtn">Open Secondary 3D City Demo →</a>
+            </div>
           </div>
-          <img src="assets/corporate/hero-solar-canopy.jpg" alt="Solar Microgrid Demonstration Preview" loading="lazy" />
+          <img src="assets/corporate/hero-solar-canopy.jpg" alt="Solar Microgrid Demonstration Preview" loading="lazy" decoding="async" />
         </div>
 
         <div>

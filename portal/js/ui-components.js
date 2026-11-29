@@ -278,6 +278,181 @@ export function renderStationDetail(station, alerts, telemetryPoints, apiBase, t
   `;
 }
 
+export function renderKpiSparkline(values = [40, 52, 48, 66, 74, 69, 84, 92], color = 'var(--accent-cyan)') {
+  const safeVals = values.length ? values : [40, 60, 80];
+  const max = Math.max(...safeVals, 1);
+  const bars = safeVals
+    .map((val, i) => {
+      const h = Math.max(4, Math.round((val / max) * 26));
+      const x = i * 7 + 1;
+      const y = 28 - h;
+      const opacity = i >= safeVals.length - 2 ? '0.95' : '0.45';
+      return `<rect x="${x}" y="${y}" width="4.5" height="${h}" rx="1.5" fill="${color}" fill-opacity="${opacity}" />`;
+    })
+    .join('');
+  return `<svg class="kpi-sparkline" viewBox="0 0 ${safeVals.length * 7 + 2} 30" width="${safeVals.length * 7 + 2}" height="30" aria-hidden="true">${bars}</svg>`;
+}
+
+export function renderFleetDigitalTwinMap(stations = [], selectedId = null, t = (k) => k) {
+  if (!stations.length) return '';
+
+  const visible = stations.slice(0, 5);
+  const focusStation = stations.find((s) => s.id === selectedId) || visible[0];
+  const nodePositions = [
+    { x: 105, y: 82 },
+    { x: 265, y: 66 },
+    { x: 430, y: 92 },
+    { x: 170, y: 185 },
+    { x: 370, y: 192 }
+  ];
+  const hubX = 270;
+  const hubY = 132;
+
+  const linksSvg = visible
+    .map((st, idx) => {
+      const pos = nodePositions[idx];
+      const flowCls =
+        st.securityState === 'ALARM'
+          ? 'twin-bus-flow is-alarm'
+          : st.securityState === 'WARNING'
+          ? 'twin-bus-flow is-warning'
+          : 'twin-bus-flow';
+      return `
+        <path d="M ${hubX} ${hubY} L ${pos.x} ${pos.y}" class="twin-bus-line" />
+        <path d="M ${hubX} ${hubY} L ${pos.x} ${pos.y}" class="${flowCls}" />
+      `;
+    })
+    .join('');
+
+  const nodesSvg = visible
+    .map((st, idx) => {
+      const pos = nodePositions[idx];
+      const isFocused = st.id === focusStation.id;
+      const stroke =
+        st.securityState === 'ALARM'
+          ? 'var(--accent-red)'
+          : st.securityState === 'WARNING'
+          ? 'var(--accent-amber)'
+          : isFocused
+          ? 'var(--accent-orange)'
+          : 'var(--accent-cyan)';
+      const pwr = Number(st.latestMetrics?.powerKw ?? 0).toFixed(1);
+      return `
+        <g style="cursor:pointer;" data-twin-select="${esc(st.id)}">
+          <polygon points="${pos.x},${pos.y - 20} ${pos.x + 34},${pos.y - 5} ${pos.x},${pos.y + 10} ${pos.x - 34},${pos.y - 5}"
+            fill="var(--bg-surface-strong)" stroke="${stroke}" stroke-width="${isFocused ? 2.2 : 1.4}" />
+          <circle cx="${pos.x + 22}" cy="${pos.y - 6}" r="3.5" fill="${st.connectionStatus === 'ONLINE' ? 'var(--accent-emerald)' : 'var(--text-muted)'}" />
+          <text x="${pos.x}" y="${pos.y + 24}" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-weight="700">${esc(st.serialNumber)}</text>
+          <text x="${pos.x}" y="${pos.y + 36}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">${pwr} kW · ${esc(st.securityState)}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  const fMetrics = focusStation.latestMetrics || {};
+  const fSec = focusStation.latestSecurity || {};
+  const fIcon = svgIcon(ASSET_ICONS[focusStation.assetType] || 'evCharger', 18);
+
+  const curvePowers = visible.map((s) => Number(s.latestMetrics?.powerKw ?? 10));
+  while (curvePowers.length < 6) curvePowers.push(Math.max(8, (curvePowers[0] || 20) * 0.65));
+  const maxP = Math.max(...curvePowers, 20);
+  const pts = curvePowers.map((v, i) => {
+    const x = Math.round((i / (curvePowers.length - 1)) * 320) + 10;
+    const y = 115 - Math.round((v / maxP) * 90);
+    return `${x},${y}`;
+  });
+  const linePath = `M ${pts.join(' L ')}`;
+  const areaPath = `${linePath} L 330,122 L 10,122 Z`;
+
+  const utilRows = visible
+    .map((st) => {
+      const soc = Math.max(8, Math.min(100, Math.round(Number(st.latestSecurity?.batterySocPct ?? st.latestMetrics?.socPct ?? 72))));
+      const barCls = st.securityState === 'ALARM' ? 'is-alarm' : st.connectionStatus === 'ONLINE' ? 'is-ok' : '';
+      return `
+        <div>
+          <div class="util-bar-item-head">
+            <span>${esc(st.name)} <small style="color:var(--text-muted);">(${esc(st.locationTag)})</small></span>
+            <span>${soc}% SoC · ${esc(st.securityState)}</span>
+          </div>
+          <div class="util-bar-track">
+            <div class="util-bar-fill ${barCls}" style="width:${soc}%;"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  return `
+    <section class="panel twin-map-panel">
+      <div class="panel-head" style="margin-bottom:0;">
+        <h3>${svgIcon('activity', 17)} Live Fleet Digital-Twin Topology</h3>
+        <span class="badge badge-normal">${visible.length} Active Nodes Mapped</span>
+      </div>
+
+      <div class="twin-map-grid">
+        <div class="twin-map-canvas">
+          <svg class="twin-map-svg" viewBox="0 0 540 245" role="img" aria-label="Fleet Isometric Digital Twin">
+            ${linksSvg}
+            <g>
+              <polygon points="${hubX},${hubY - 22} ${hubX + 42},${hubY - 4} ${hubX},${hubY + 14} ${hubX - 42},${hubY - 4}"
+                fill="var(--bg-surface-strong)" stroke="var(--accent-emerald)" stroke-width="1.8" />
+              <text x="${hubX}" y="${hubY + 2}" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-weight="800">SCADA BUS</text>
+            </g>
+            ${nodesSvg}
+          </svg>
+        </div>
+
+        <div class="twin-callout-box">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong style="display:flex;align-items:center;gap:6px;font-size:0.92rem;">${fIcon} ${esc(focusStation.name)}</strong>
+              <span class="badge ${focusStation.securityState === 'ALARM' ? 'badge-alarm' : focusStation.securityState === 'WARNING' ? 'badge-warning' : 'badge-normal'}">${esc(focusStation.securityState)}</span>
+            </div>
+            <div class="station-meta">${esc(focusStation.model)} · ${esc(focusStation.locationTag)}</div>
+            <div class="metrics-mini-grid" style="margin-top:12px;">
+              <div class="metric-mini"><span>Power</span><strong>${Number(fMetrics.powerKw ?? 0).toFixed(1)} kW</strong></div>
+              <div class="metric-mini"><span>Acoustic</span><strong>${Number(fSec.acousticHfDb ?? 0).toFixed(0)} dB</strong></div>
+              <div class="metric-mini"><span>SoC</span><strong>${Math.round(Number(fSec.batterySocPct ?? fMetrics.socPct ?? 0))}%</strong></div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary btn-sm" data-open-station="${esc(focusStation.id)}">
+            ${svgIcon('terminal', 14)} Inspect Asset Telemetry
+          </button>
+        </div>
+      </div>
+
+      <div class="analytics-split">
+        <div class="callout-inner" style="padding:12px 14px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.84rem;">Fleet Load Curve (kW)</strong>
+            <span class="badge badge-online">LIVE STREAM</span>
+          </div>
+          <div class="area-chart-wrap">
+            <svg viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="portalAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-orange)" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="var(--accent-orange)" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <path d="${areaPath}" fill="url(#portalAreaGrad)" />
+              <path d="${linePath}" fill="none" stroke="var(--accent-orange)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="callout-inner" style="padding:12px 14px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.84rem;">Storage &amp; Loop Integrity</strong>
+            <span style="font-size:0.72rem;color:var(--text-muted);">${visible.length} Assets</span>
+          </div>
+          <div class="util-bars-list">${utilRows}</div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export function renderAlertRow(alert, stationName, t) {
   const sevClass = alert.severity === 'ALARM' ? 'badge-alarm' : 'badge-warning';
   return `
