@@ -1,11 +1,25 @@
+import { DemoBackend } from './demo-backend.js';
+
 /**
- * REST + WebSocket + SSE API Client for Smart-City-Led Control Platform.
- * Supports same-origin hosting, standalone localhost, GitHub Pages, or Capacitor mobile wrapper.
+ * Dual-mode (Interactive Browser Demo + Live REST/WebSocket/SSE) API Client
+ * for Smart-City-Led Control Platform.
  */
 
+const STORAGE_MODE = 'scl_portal_mode';
 const STORAGE_API_BASE = 'scl_portal_api_base';
 const STORAGE_ACCESS = 'scl_portal_access_token';
 const STORAGE_REFRESH = 'scl_portal_refresh_token';
+
+export function detectDefaultMode() {
+  const saved = localStorage.getItem(STORAGE_MODE);
+  if (saved === 'demo' || saved === 'live') return saved;
+
+  const { protocol, port } = window.location;
+  if (protocol.startsWith('http') && port === '4000') {
+    return 'live';
+  }
+  return 'demo';
+}
 
 export function detectDefaultApiBase() {
   const saved = localStorage.getItem(STORAGE_API_BASE);
@@ -22,15 +36,22 @@ export function detectDefaultApiBase() {
 
 export class ApiClient {
   constructor() {
+    this.mode = detectDefaultMode();
     this.apiBase = detectDefaultApiBase();
     this.accessToken = localStorage.getItem(STORAGE_ACCESS) || '';
     this.refreshToken = localStorage.getItem(STORAGE_REFRESH) || '';
     this.ws = null;
     this.sse = null;
-    this.pollTimer = null;
     this.reconnectTimer = null;
     this.onRealtimeEvent = null;
     this.onConnectionChange = null;
+    this.demo = new DemoBackend();
+    this.demo.onRealtimeEvent = (evt) => this.onRealtimeEvent?.(evt);
+  }
+
+  setMode(mode) {
+    this.mode = mode === 'live' ? 'live' : 'demo';
+    localStorage.setItem(STORAGE_MODE, this.mode);
   }
 
   setApiBase(url) {
@@ -51,6 +72,10 @@ export class ApiClient {
     this.setTokens('', '');
   }
 
+  resetDemo() {
+    this.demo.resetDemo();
+  }
+
   async request(path, options = {}, allowRetry = true) {
     const headers = {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
@@ -60,10 +85,17 @@ export class ApiClient {
       headers.Authorization = `Bearer ${this.accessToken}`;
     }
 
-    const res = await fetch(`${this.apiBase}${path}`, {
-      ...options,
-      headers
-    });
+    let res;
+    try {
+      res = await fetch(`${this.apiBase}${path}`, {
+        ...options,
+        headers
+      });
+    } catch {
+      const netErr = new Error('Cannot reach Backend API server.');
+      netErr.code = 'NETWORK_UNREACHABLE';
+      throw netErr;
+    }
 
     if (res.status === 401 && allowRetry && this.refreshToken && !path.includes('/auth/')) {
       const refreshed = await this.tryRefresh();
@@ -83,6 +115,7 @@ export class ApiClient {
   }
 
   async tryRefresh() {
+    if (this.mode === 'demo') return false;
     try {
       const res = await fetch(`${this.apiBase}/api/v1/auth/refresh`, {
         method: 'POST',
@@ -102,7 +135,8 @@ export class ApiClient {
   }
 
   // Auth
-  login(email, password) {
+  async login(email, password) {
+    if (this.mode === 'demo') return this.demo.login(email, password);
     return this.request('/api/v1/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password })
@@ -110,122 +144,144 @@ export class ApiClient {
   }
 
   async logout() {
-    try {
-      await this.request('/api/v1/auth/logout', {
-        method: 'POST',
-        body: JSON.stringify({ refreshToken: this.refreshToken || undefined })
-      });
-    } catch {
-      // Ignore network error on logout
+    if (this.mode === 'live') {
+      try {
+        await this.request('/api/v1/auth/logout', {
+          method: 'POST',
+          body: JSON.stringify({ refreshToken: this.refreshToken || undefined })
+        });
+      } catch {
+        // Ignore network error on logout
+      }
     }
     this.disconnectRealtime();
     this.clearTokens();
   }
 
-  me() {
+  async me() {
+    if (this.mode === 'demo') return this.demo.me(this.accessToken);
     return this.request('/api/v1/auth/me');
   }
 
   // Locations
-  listLocations() {
+  async listLocations() {
+    if (this.mode === 'demo') return this.demo.listLocations(this.accessToken);
     return this.request('/api/v1/locations');
   }
 
-  createLocation(payload) {
+  async createLocation(payload) {
+    if (this.mode === 'demo') return this.demo.createLocation(this.accessToken, payload);
     return this.request('/api/v1/locations', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
   }
 
-  updateLocation(id, payload) {
+  async updateLocation(id, payload) {
+    if (this.mode === 'demo') return this.demo.updateLocation(this.accessToken, id, payload);
     return this.request(`/api/v1/locations/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
   }
 
-  deleteLocation(id) {
+  async deleteLocation(id) {
+    if (this.mode === 'demo') return this.demo.deleteLocation(this.accessToken, id);
     return this.request(`/api/v1/locations/${id}`, { method: 'DELETE' });
   }
 
   // Stations
-  listStations(query = '') {
+  async listStations(query = '') {
+    if (this.mode === 'demo') return this.demo.listStations(this.accessToken);
     return this.request(`/api/v1/stations${query}`);
   }
 
-  getStation(id) {
+  async getStation(id) {
+    if (this.mode === 'demo') return this.demo.getStation(this.accessToken, id);
     return this.request(`/api/v1/stations/${id}`);
   }
 
-  createStation(payload) {
+  async createStation(payload) {
+    if (this.mode === 'demo') return this.demo.createStation(this.accessToken, payload);
     return this.request('/api/v1/stations', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
   }
 
-  updateStation(id, payload) {
+  async updateStation(id, payload) {
+    if (this.mode === 'demo') return this.demo.updateStation(this.accessToken, id, payload);
     return this.request(`/api/v1/stations/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
   }
 
-  deleteStation(id) {
+  async deleteStation(id) {
+    if (this.mode === 'demo') return this.demo.deleteStation(this.accessToken, id);
     return this.request(`/api/v1/stations/${id}`, { method: 'DELETE' });
   }
 
-  getStationTelemetry(id, limit = 30) {
+  async getStationTelemetry(id, limit = 30) {
+    if (this.mode === 'demo') return this.demo.getStationTelemetry(this.accessToken, id, limit);
     return this.request(`/api/v1/stations/${id}/telemetry?limit=${limit}`);
   }
 
-  simulateStation(id, scenario) {
+  async simulateStation(id, scenario) {
+    if (this.mode === 'demo') return this.demo.simulateStation(this.accessToken, id, scenario);
     return this.request(`/api/v1/stations/${id}/simulate`, {
       method: 'POST',
       body: JSON.stringify({ scenario })
     });
   }
 
-  resetStationAlarm(id) {
+  async resetStationAlarm(id) {
+    if (this.mode === 'demo') return this.demo.resetStationAlarm(this.accessToken, id);
     return this.request(`/api/v1/stations/${id}/reset-alarm`, {
       method: 'POST'
     });
   }
 
   // Alerts
-  listAlerts(params = '') {
+  async listAlerts(params = '') {
+    if (this.mode === 'demo') return this.demo.listAlerts(this.accessToken);
     return this.request(`/api/v1/alerts${params}`);
   }
 
-  acknowledgeAlert(id) {
+  async acknowledgeAlert(id) {
+    if (this.mode === 'demo') return this.demo.acknowledgeAlert(this.accessToken, id);
     return this.request(`/api/v1/alerts/${id}/acknowledge`, { method: 'POST' });
   }
 
-  resolveAlert(id) {
+  async resolveAlert(id) {
+    if (this.mode === 'demo') return this.demo.resolveAlert(this.accessToken, id);
     return this.request(`/api/v1/alerts/${id}/resolve`, { method: 'POST' });
   }
 
   // Admin Users
-  listUsers() {
+  async listUsers() {
+    if (this.mode === 'demo') return this.demo.listUsers(this.accessToken);
     return this.request('/api/v1/admin/users');
   }
 
-  createUser(payload) {
+  async createUser(payload) {
+    if (this.mode === 'demo') return this.demo.createUser(this.accessToken, payload);
     return this.request('/api/v1/admin/users', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
   }
 
-  updateUser(id, payload) {
+  async updateUser(id, payload) {
+    if (this.mode === 'demo') return this.demo.updateUser(this.accessToken, id, payload);
     return this.request(`/api/v1/admin/users/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
   }
 
-  deleteUser(id) {
+  async deleteUser(id) {
+    if (this.mode === 'demo') return this.demo.deleteUser(this.accessToken, id);
     return this.request(`/api/v1/admin/users/${id}`, { method: 'DELETE' });
   }
 
@@ -233,6 +289,11 @@ export class ApiClient {
   connectRealtime() {
     this.disconnectRealtime();
     if (!this.accessToken) return;
+
+    if (this.mode === 'demo') {
+      this.onConnectionChange?.(true, 'demo');
+      return;
+    }
 
     try {
       const wsBase = this.apiBase.replace(/^http/i, 'ws');
@@ -266,7 +327,7 @@ export class ApiClient {
   }
 
   startSseOrPollFallback() {
-    if (!this.accessToken) return;
+    if (this.mode === 'demo' || !this.accessToken) return;
     if (!this.sse && typeof EventSource !== 'undefined') {
       try {
         const sse = new EventSource(
@@ -296,7 +357,7 @@ export class ApiClient {
     if (!this.reconnectTimer) {
       this.reconnectTimer = setTimeout(() => {
         this.reconnectTimer = null;
-        if (this.accessToken) this.connectRealtime();
+        if (this.accessToken && this.mode === 'live') this.connectRealtime();
       }, 12_000);
     }
   }

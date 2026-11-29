@@ -1,8 +1,9 @@
-const CACHE_NAME = 'smartcity-portal-v1';
+const CACHE_NAME = 'smartcity-portal-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './css/portal.css',
+  './js/demo-backend.js',
   './js/i18n.js',
   './js/api-client.js',
   './js/ui-components.js',

@@ -97,9 +97,10 @@ function renderLangPills(activeLang) {
   `;
 }
 
-function renderLoginScreen(errorMsg = '') {
+function renderLoginScreen(errorMsg = '', isNetworkErr = false) {
   const root = document.getElementById('app-root');
   const t = (k) => i18n.t(k);
+  const isDemo = api.mode === 'demo';
 
   root.innerHTML = `
     <section class="login-screen">
@@ -119,6 +120,11 @@ function renderLoginScreen(errorMsg = '') {
           </button>
         </div>
 
+        <div class="pill-tabs" style="margin-bottom:14px;">
+          <button type="button" class="pill-tab ${isDemo ? 'active' : ''}" data-auth-mode="demo">${esc(t('modeDemoBtn'))}</button>
+          <button type="button" class="pill-tab ${!isDemo ? 'active' : ''}" data-auth-mode="live">${esc(t('modeLiveBtn'))}</button>
+        </div>
+
         <h2 style="margin:0 0 14px;font-size:1.05rem;">${esc(t('loginTitle'))}</h2>
 
         <form id="login-form">
@@ -130,13 +136,24 @@ function renderLoginScreen(errorMsg = '') {
             <label for="login-password">${esc(t('passwordLabel'))}</label>
             <input class="form-control" id="login-password" type="password" required value="Admin123!" />
           </div>
-          <div class="form-group">
-            <label for="login-api-url">${esc(t('apiUrlLabel'))}</label>
-            <input class="form-control" id="login-api-url" type="url" required value="${esc(api.apiBase)}" />
-          </div>
+          ${
+            !isDemo
+              ? `<div class="form-group">
+                  <label for="login-api-url">${esc(t('apiUrlLabel'))}</label>
+                  <input class="form-control" id="login-api-url" type="url" required value="${esc(api.apiBase)}" />
+                </div>`
+              : ''
+          }
           ${
             errorMsg
-              ? `<div style="margin-bottom:12px;padding:10px;border-radius:10px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.45);color:var(--accent-red);font-size:0.8rem;">${esc(errorMsg)}</div>`
+              ? `<div style="margin-bottom:12px;padding:10px;border-radius:10px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.45);color:var(--accent-red);font-size:0.8rem;">
+                  <div>${esc(isNetworkErr ? t('networkErrHint') : errorMsg)}</div>
+                  ${
+                    isNetworkErr
+                      ? `<button type="button" class="btn-primary btn-sm" id="btn-switch-demo-err" style="margin-top:8px;">${esc(t('switchDemoBtn'))}</button>`
+                      : ''
+                  }
+                </div>`
               : ''
           }
           <button type="submit" class="btn-primary" style="width:100%;padding:11px;">${esc(t('signInBtn'))}</button>
@@ -153,16 +170,30 @@ function renderLoginScreen(errorMsg = '') {
     </section>
   `;
 
+  root.querySelectorAll('[data-auth-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      api.setMode(b.dataset.authMode);
+      api.clearTokens();
+      renderLoginScreen('');
+    });
+  });
+
+  document.getElementById('btn-switch-demo-err')?.addEventListener('click', () => {
+    api.setMode('demo');
+    api.clearTokens();
+    renderLoginScreen('');
+  });
+
   root.querySelectorAll('[data-set-lang]').forEach((b) => {
     b.addEventListener('click', () => {
       i18n.setLang(b.dataset.setLang);
-      renderLoginScreen(errorMsg);
+      renderLoginScreen(errorMsg, isNetworkErr);
     });
   });
 
   document.getElementById('btn-toggle-theme')?.addEventListener('click', () => {
     applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-    renderLoginScreen(errorMsg);
+    renderLoginScreen(errorMsg, isNetworkErr);
   });
 
   document.getElementById('btn-fill-admin')?.addEventListener('click', () => {
@@ -179,8 +210,10 @@ function renderLoginScreen(errorMsg = '') {
     e.preventDefault();
     const email = document.getElementById('login-email').value.trim();
     const password = document.getElementById('login-password').value;
-    const apiUrl = document.getElementById('login-api-url').value.trim();
-    api.setApiBase(apiUrl);
+    const apiInput = document.getElementById('login-api-url');
+    if (apiInput) {
+      api.setApiBase(apiInput.value.trim());
+    }
 
     try {
       const res = await api.login(email, password);
@@ -195,7 +228,7 @@ function renderLoginScreen(errorMsg = '') {
       api.connectRealtime();
       renderApp();
     } catch (err) {
-      renderLoginScreen(err.message || 'Login failed');
+      renderLoginScreen(err.message || 'Login failed', err.code === 'NETWORK_UNREACHABLE');
     }
   });
 }
@@ -257,10 +290,15 @@ function renderApp() {
         <header class="topbar">
           <div class="topbar-title-group">
             <h2>${esc(navItems.find((n) => n.id === state.route)?.label || t('navDashboard'))}</h2>
-            <p>API: ${esc(api.apiBase)}</p>
+            <p>${api.mode === 'demo' ? `🧪 ${esc(t('demoModeBadge'))}` : `API: ${esc(api.apiBase)}`}</p>
           </div>
 
           <div class="topbar-actions">
+            ${
+              api.mode === 'demo'
+                ? `<button type="button" class="btn-secondary btn-sm" id="btn-reset-demo">↺ ${esc(t('resetDemoBtn'))}</button>`
+                : ''
+            }
             <div class="realtime-pill ${state.realtimeConnected ? 'connected' : ''}" id="rt-status-pill">
               <span class="rt-dot"></span>
               <span>${esc(state.realtimeConnected ? t('rtConnected') : t('rtFallback'))}</span>
@@ -314,6 +352,13 @@ function renderApp() {
     await api.logout();
     state.user = null;
     renderLoginScreen();
+  });
+
+  document.getElementById('btn-reset-demo')?.addEventListener('click', async () => {
+    api.resetDemo();
+    await refreshData();
+    renderApp();
+    showToast(t('demoModeBadge'), t('resetDemoBtn'), 'INFO');
   });
 
   renderCurrentView();
