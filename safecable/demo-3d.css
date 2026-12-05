@@ -63,8 +63,8 @@ body {
 .hud-topbar__right {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 7px;
+  flex-wrap: nowrap;
   pointer-events: auto;
 }
 
@@ -522,6 +522,19 @@ body.is-alarm .action-btn--alert {
 
 .schema-state.is-active {
   opacity: 1;
+}
+
+@media (max-width: 1220px) {
+  .hud-brand__sub {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .hud-topbar__left,
+  .hud-topbar__right {
+    flex-wrap: wrap;
+  }
 }
 
 /* Mobile adaptation */
