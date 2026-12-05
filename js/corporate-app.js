@@ -73,6 +73,7 @@ const CORP_COPY = {
     div2Btn1: 'APER 80 kW DC Canopy',
     div2Btn2: 'Smart RSO Charging',
     div2Btn3: 'SCADA Fleet Portal',
+    div2Btn4: 'SafeCable 3D Demo',
     div3Kicker: 'DIVISION 03 · NEO CLIM® & ZEPHYR',
     div3Title: 'Solar Air Conditioning & Zero-Refrigerant Cooling',
     div3Desc:
@@ -98,6 +99,7 @@ const CORP_COPY = {
     cap2Desc:
       'Armored glass cable bays, continuous copper-loop telemetry, HF angle-grinder acoustic detection, and instant operator alerts.',
     cap2Link: 'Open Security Portal →',
+    cap2DemoLink: '3D Sleeve & Alarm Demo →',
     cap3Title: 'French Engineering & Plovdiv Hub',
     cap3Desc:
       'Conceived by Smart City Led® in France since 2015 with dedicated assembly and quality control in Plovdiv, Bulgaria.',
@@ -133,6 +135,7 @@ const CORP_COPY = {
     footerContactCol: 'Corporate Contact',
     footerLegal: 'Legal Notices & GDPR',
     footerBlog: 'Engineering Blog (17 Posts)',
+    footerSafeCable3d: '3D Cable Anti-Theft Demo',
     footerBottomRight: 'Smart-City-Led.com · European Clean Energy Engineering'
   },
   fr: {
@@ -178,6 +181,7 @@ const CORP_COPY = {
     div2Btn1: 'Ombrière APER 80 kW DC',
     div2Btn2: 'Recharge Intelligente RSO',
     div2Btn3: 'Portail Flotte SCADA',
+    div2Btn4: 'Démo 3D SafeCable',
     div3Kicker: 'PÔLE 03 · NEO CLIM® & ZEPHYR',
     div3Title: 'Climatisation Solaire & Rafraîchissement Sans Freon',
     div3Desc:
@@ -203,6 +207,7 @@ const CORP_COPY = {
     cap2Desc:
       'Porte vitrée blindée, boucle de continuité cuivre, détection acoustique meuleuse et alertes opérateur en temps réel.',
     cap2Link: 'Ouvrir le Portail Sécurité →',
+    cap2DemoLink: 'Démo 3D Gaine & Alarme →',
     cap3Title: 'Conception France & Atelier Plovdiv',
     cap3Desc:
       'Ingénierie Smart City Led® en France depuis 2015 avec atelier d’assemblage dédié et contrôle qualité à Plovdiv.',
@@ -238,6 +243,7 @@ const CORP_COPY = {
     footerContactCol: 'Contact Direction',
     footerLegal: 'Mentions Légales & RGPD',
     footerBlog: 'Blog Technique (17 Articles)',
+    footerSafeCable3d: 'Démo 3D Antivol Câble',
     footerBottomRight: 'Smart-City-Led.com · Ingénierie Énergétique Européenne'
   },
   bg: {
@@ -283,6 +289,7 @@ const CORP_COPY = {
     div2Btn1: 'Навес APER 80 kW DC',
     div2Btn2: 'Умно Зареждане RSO',
     div2Btn3: 'SCADA Портал',
+    div2Btn4: '3D Демо SafeCable',
     div3Kicker: 'НАПРАВЛЕНИЕ 03 · NEO CLIM® & ZEPHYR',
     div3Title: 'Соларна Климатизация и Охлаждане без Фреон',
     div3Desc:
@@ -308,6 +315,7 @@ const CORP_COPY = {
     cap2Desc:
       'Бронирана стъклена врата, контролен шлейф на кабела, ВЧ-детекция на ъглошлайф и мигновени аларми.',
     cap2Link: 'Отвори Портала →',
+    cap2DemoLink: '3D Демо Оплетка и Аларма →',
     cap3Title: 'Френски Инженеринг и Цех в Пловдив',
     cap3Desc:
       'Проектирано от Smart City Led® във Франция с монтажен и производствен център в Пловдив, България.',
@@ -343,6 +351,7 @@ const CORP_COPY = {
     footerContactCol: 'Контакти',
     footerLegal: 'Правна Информация & GDPR',
     footerBlog: 'Инженерен Блог (17 Статии)',
+    footerSafeCable3d: '3D Анти-Кражба Демо',
     footerBottomRight: 'Smart-City-Led.com · Европейски Енергиен Инженеринг'
   },
   ro: {
@@ -388,6 +397,7 @@ const CORP_COPY = {
     div2Btn1: 'Copertină APER 80 kW DC',
     div2Btn2: 'Încărcare Smart RSO',
     div2Btn3: 'Portal Flotă SCADA',
+    div2Btn4: 'Demo 3D SafeCable',
     div3Kicker: 'DIVIZIA 03 · NEO CLIM® & ZEPHYR',
     div3Title: 'Climatizare Solară & Răcire Fără Freon',
     div3Desc:
@@ -413,6 +423,7 @@ const CORP_COPY = {
     cap2Desc:
       'Ușă blindată din sticlă, monitorizare buclă cupru, detecție acustică polizor și alerte imediate.',
     cap2Link: 'Deschide Portalul →',
+    cap2DemoLink: 'Demo 3D Manșon & Alarmă →',
     cap3Title: 'Inginerie Franța & Atelier Plovdiv',
     cap3Desc:
       'Dezvoltat de Smart City Led® în Franța din 2015, cu atelier de asamblare dedicat în Plovdiv.',
@@ -448,6 +459,7 @@ const CORP_COPY = {
     footerContactCol: 'Contact Corporativ',
     footerLegal: 'Mențiuni Legale & GDPR',
     footerBlog: 'Blog Tehnic (17 Articole)',
+    footerSafeCable3d: 'Demo 3D Anti-Furt Cablu',
     footerBottomRight: 'Smart-City-Led.com · Inginerie Energetică Europeană'
   }
 };

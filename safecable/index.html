@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCable — Protection antivol pour câbles de recharge VE</title>
+  <meta name="description" id="meta-description" content="Site en cours de développement. Dispositif intelligent pour protéger les câbles et fils des bornes de recharge contre le vol et le vandalisme. Laissez votre e-mail pour l'annonce.">
+  <meta name="theme-color" content="#07090D">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow--primary"></div>
+    <div class="ambient-glow ambient-glow--secondary"></div>
+    <div class="ambient-glow ambient-glow--center"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header reveal" style="--delay: 0ms;">
+      <a class="brand" href="#top" aria-label="SafeCable — accueil" data-i18n-aria="brandAria">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="10" fill="#0E131B" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <path d="M18 6.5L27.5 10.8V18C27.5 24.1 23.4 29 18 30.8C12.6 29 8.5 24.1 8.5 18V10.8L18 6.5Z" fill="#00E599" fill-opacity="0.14" stroke="#00E599" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M19.3 11.8L13.8 19.3H18L16.7 25.2L22.2 17.7H18L19.3 11.8Z" fill="#00E599"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">SafeCable</span>
+          <span class="brand__tag">EV CABLE SECURITY</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Choix de la langue" data-i18n-aria="langSwitcherAria">
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false">BG</button>
+        </div>
+
+        <div class="header-pill" aria-label="Statut du projet" data-i18n-aria="headerStatusAria">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="headerStatus">EN DÉVELOPPEMENT</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <div class="status-badge reveal" style="--delay: 60ms;">
+            <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Site en cours de développement</span>
+          </div>
+
+          <h1 id="hero-title" class="hero__title reveal" style="--delay: 120ms;">
+            <span data-i18n="heroTitleMain">Protection des câbles de recharge</span>
+            <span class="hero__accent" data-i18n="heroTitleAccent">contre le vol</span>
+          </h1>
+
+          <p class="hero__subtitle reveal" style="--delay: 180ms;" data-i18n="heroSubtitle">
+            Nous concevons un dispositif intelligent pour protéger les câbles et fils des bornes de recharge contre la coupe, l'arrachement et le vandalisme. Laissez votre e-mail pour être averti en premier.
+          </p>
+
+          <div class="waitlist-box reveal" style="--delay: 240ms;">
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <label for="email-input" class="sr-only" data-i18n="emailLabel">Votre e-mail</label>
+              <div class="waitlist-form__row" id="input-group">
+                <input
+                  id="email-input"
+                  class="waitlist-form__input"
+                  type="email"
+                  name="email"
+                  placeholder="nom@exemple.com"
+                  data-i18n-placeholder="emailPlaceholder"
+                  autocomplete="email"
+                  inputmode="email"
+                  aria-describedby="form-feedback"
+                  required
+                >
+                <button id="submit-btn" class="waitlist-form__button" type="submit">
+                  <span data-i18n="submitButton">Être informé</span>
+                  <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div id="form-success" class="form-success" hidden>
+              <div class="form-success__header">
+                <span class="form-success__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" fill="rgba(0, 229, 153, 0.16)" stroke="#00E599" stroke-width="1.8"/>
+                    <path class="check-path" d="M8 12.2L10.8 15L16.2 9.5" stroke="#00E599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="form-success__title" data-i18n="successTitle">Vous êtes sur la liste d'attente</h2>
+                  <p class="form-success__text">
+                    <span data-i18n="successPrefix">Nous enverrons l'annonce de lancement à</span>
+                    <span id="saved-email" class="form-success__email"></span><span data-i18n="successSuffix">.</span>
+                  </p>
+                </div>
+              </div>
+              <button id="reset-email-btn" class="form-success__reset" type="button" data-i18n="resetEmailButton">
+                Utiliser un autre e-mail
+              </button>
+            </div>
+
+            <div class="waitlist-meta">
+              <p class="privacy-note" data-i18n="privacyNote">
+                Aucun spam — un seul e-mail le jour du lancement de l'appareil.
+              </p>
+              <a href="demo-3d.html" class="demo-3d-link" id="demo-3d-cta">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2.5L16.5 6.2V13.8L10 17.5L3.5 13.8V6.2L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M10 10L16.5 6.2M10 10V17.5M10 10L3.5 6.2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="demo3dLink">Simulation 3D interactive</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside id="guard-panel" class="guard-panel reveal" style="--delay: 160ms;" aria-label="Aperçu interactif du dispositif SafeCable" data-i18n-aria="guardPanelAria">
+          <div class="guard-panel__header">
+            <div class="guard-panel__title-group">
+              <span class="guard-panel__label">SAFECABLE GUARD</span>
+              <span class="signal-bars" aria-hidden="true">
+                <span class="signal-bars__bar"></span>
+                <span class="signal-bars__bar"></span>
+                <span class="signal-bars__bar"></span>
+              </span>
+            </div>
+            <span id="guard-status-badge" class="guard-panel__badge">
+              <span class="guard-panel__badge-dot" aria-hidden="true"></span>
+              <span id="guard-status-text">SOUS PROTECTION</span>
+            </span>
+          </div>
+
+          <div class="guard-panel__stage">
+            <div class="guard-scanline" aria-hidden="true"></div>
+            <svg class="guard-svg" viewBox="0 0 520 320" fill="none" role="img" aria-label="Schéma du module de protection SafeCable sur un câble de recharge VE" data-i18n-aria="svgAria">
+              <defs>
+                <linearGradient id="stationBody" x1="28" y1="42" x2="132" y2="262" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1A2230"/>
+                  <stop offset="100%" stop-color="#0E131B"/>
+                </linearGradient>
+                <linearGradient id="cableJacket" x1="120" y1="120" x2="430" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1F2937"/>
+                  <stop offset="50%" stop-color="#2A3444"/>
+                  <stop offset="100%" stop-color="#18202C"/>
+                </linearGradient>
+                <linearGradient id="collarBody" x1="226" y1="142" x2="318" y2="232" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#222D3D"/>
+                  <stop offset="100%" stop-color="#111722"/>
+                </linearGradient>
+                <radialGradient id="guardAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(272 186) rotate(90) scale(104)">
+                  <stop offset="0%" stop-color="var(--guard-accent)" stop-opacity="0.32"/>
+                  <stop offset="65%" stop-color="var(--guard-accent)" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="var(--guard-accent)" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="voltGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Subtle CAD blueprint lines -->
+              <g opacity="0.3">
+                <line x1="20" y1="268" x2="500" y2="268" stroke="#263244" stroke-width="1"/>
+                <line x1="138" y1="54" x2="480" y2="54" stroke="#1C2636" stroke-width="1" stroke-dasharray="4 6"/>
+                <circle cx="272" cy="186" r="110" stroke="#1D2737" stroke-width="1" stroke-dasharray="3 6"/>
+                <line x1="272" y1="80" x2="272" y2="152" stroke="var(--guard-accent)" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 4"/>
+              </g>
+
+              <!-- Ambient protective aura around collar -->
+              <circle cx="272" cy="186" r="104" fill="url(#guardAura)"/>
+
+              <!-- Expanding sonar / radar protection waves -->
+              <circle class="radar-wave radar-wave--1" cx="272" cy="186" r="46" stroke="var(--guard-accent)" stroke-width="1.3"/>
+              <circle class="radar-wave radar-wave--2" cx="272" cy="186" r="46" stroke="var(--guard-accent)" stroke-width="1.2"/>
+              <circle class="radar-wave radar-wave--3" cx="272" cy="186" r="46" stroke="var(--guard-accent)" stroke-width="1.1"/>
+
+              <!-- Wall-mounted EV Charging Station -->
+              <g>
+                <rect x="28" y="44" width="96" height="218" rx="18" fill="url(#stationBody)" stroke="#2A3649" stroke-width="1.8"/>
+                <rect x="38" y="54" width="76" height="198" rx="12" fill="#0B0F16" stroke="#1E293B" stroke-width="1"/>
+                <rect x="48" y="68" width="56" height="44" rx="8" fill="#101824" stroke="#263447" stroke-width="1"/>
+                <text id="svg-station-label" x="76" y="87" text-anchor="middle" fill="#8B98AB" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">BORNE</text>
+                <text id="svg-station-power" x="76" y="101" text-anchor="middle" fill="var(--guard-accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">22 kW</text>
+                <rect x="48" y="124" width="56" height="5" rx="2.5" fill="var(--guard-accent)" filter="url(#voltGlow)"/>
+                <rect x="116" y="162" width="16" height="36" rx="5" fill="#1B2433" stroke="#334155" stroke-width="1.4"/>
+                <rect x="64" y="218" width="24" height="16" rx="4" fill="#141C28" stroke="#263447" stroke-width="1"/>
+                <circle cx="76" cy="226" r="3" fill="var(--guard-accent)" filter="url(#voltGlow)"/>
+              </g>
+
+              <!-- Heavy Armored Charging Cable -->
+              <path
+                d="M132 180 C180 180, 186 242, 246 226 C306 210, 314 146, 378 148 L412 148"
+                stroke="#070A0F"
+                stroke-width="20"
+                stroke-linecap="round"
+              />
+              <path
+                d="M132 180 C180 180, 186 242, 246 226 C306 210, 314 146, 378 148 L412 148"
+                stroke="url(#cableJacket)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <!-- Soft blurred energy halo inside cable -->
+              <path
+                class="cable-flow cable-flow--aura"
+                d="M132 180 C180 180, 186 242, 246 226 C306 210, 314 146, 378 148 L412 148"
+                stroke="var(--guard-accent)"
+                stroke-width="6"
+                stroke-opacity="0.35"
+                stroke-linecap="round"
+                filter="url(#voltGlow)"
+              />
+              <!-- Crisp animated current pulse inside cable -->
+              <path
+                class="cable-flow"
+                d="M132 180 C180 180, 186 242, 246 226 C306 210, 314 146, 378 148 L412 148"
+                stroke="var(--guard-accent)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+
+              <!-- Pulsing Protection Rings around SafeCable Collar -->
+              <circle class="shield-ring shield-ring--outer" cx="272" cy="186" r="72" stroke="var(--guard-accent)" stroke-width="1.3" stroke-dasharray="6 6"/>
+              <circle class="shield-ring shield-ring--inner" cx="272" cy="186" r="54" stroke="var(--guard-accent)" stroke-width="1.4"/>
+
+              <!-- SafeCable Smart Locking Collar -->
+              <g transform="translate(272 186) rotate(-18)">
+                <rect x="-42" y="-26" width="84" height="52" rx="14" fill="url(#collarBody)" stroke="#38475D" stroke-width="1.8"/>
+                <rect x="-34" y="-19" width="68" height="38" rx="9" fill="#0C1119" stroke="#253244" stroke-width="1"/>
+                <path
+                  d="M0 -12L11 -7.2V1.2C11 8.2 6.3 13.7 0 15.8C-6.3 13.7 -11 8.2 -11 1.2V-7.2L0 -12Z"
+                  fill="var(--guard-accent-soft)"
+                  stroke="var(--guard-accent)"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                  filter="url(#voltGlow)"
+                />
+                <path
+                  d="M1.4 -6.5L-4.5 1.8H0.2L-1.2 8.5L4.7 0.2H0L1.4 -6.5Z"
+                  fill="var(--guard-accent)"
+                />
+                <circle cx="-24" cy="-9" r="2.2" fill="#475569"/>
+                <circle cx="-24" cy="9" r="2.2" fill="#475569"/>
+                <circle cx="24" cy="-9" r="2.2" fill="#475569"/>
+                <circle cx="24" cy="9" r="2.2" fill="#475569"/>
+                <rect x="-14" y="21" width="28" height="3" rx="1.5" fill="var(--guard-accent)" filter="url(#voltGlow)"/>
+              </g>
+
+              <!-- Stylized Type-2 / CCS EV Charging Connector -->
+              <g>
+                <rect x="404" y="139" width="18" height="18" rx="4" fill="#1C2534" stroke="#334155" stroke-width="1.3"/>
+                <path
+                  d="M420 128 H466 C474 128 480 134 480 142 V164 C480 172 474 178 466 178 H446 L432 212 C429 218 423 221 417 219 L410 216 C405 214 403 208 405 203 L416 176 V134 C416 130 418 128 420 128 Z"
+                  fill="#171F2C"
+                  stroke="#334155"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <rect x="476" y="136" width="16" height="34" rx="5" fill="#0F151E" stroke="#3B495E" stroke-width="1.4"/>
+                <circle cx="484" cy="146" r="2.2" fill="var(--guard-accent)"/>
+                <circle cx="484" cy="153" r="2.2" fill="#64748B"/>
+                <circle cx="484" cy="160" r="2.2" fill="var(--guard-accent)"/>
+                <rect x="428" y="137" width="26" height="5" rx="2.5" fill="var(--guard-accent)" filter="url(#voltGlow)"/>
+                <text x="454" y="198" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500">TYPE 2</text>
+              </g>
+
+              <!-- Telemetry Callout Tag -->
+              <g font-family="JetBrains Mono, monospace" font-size="10">
+                <rect x="196" y="54" width="152" height="26" rx="7" fill="#0D131C" stroke="#243145" stroke-width="1"/>
+                <circle cx="211" cy="67" r="3.5" fill="var(--guard-accent)" filter="url(#voltGlow)"/>
+                <text id="svg-sensor-tag" x="222" y="70.5" fill="#CBD5E1" font-weight="500">CAPTEUR VERROU</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="telemetry-grid" aria-label="Télémétrie de protection" data-i18n-aria="telemetryAria">
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label" data-i18n="telemetryCircuitLabel">CIRCUIT</span>
+              <span id="metric-circuit" class="telemetry-cell__value">FERMÉ</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label" data-i18n="telemetryLockLabel">VERROU</span>
+              <span id="metric-lock" class="telemetry-cell__value">ACTIF</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__label" data-i18n="telemetrySignalLabel">SIGNAL</span>
+              <span id="metric-signal" class="telemetry-cell__value">GARDE 24/7</span>
+            </div>
+          </div>
+
+          <div class="guard-panel__footer">
+            <button id="simulate-btn" class="simulate-btn" type="button" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5L16.5 15.5H3.5L10 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M10 8V11.2M10 13.5H10.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span id="simulate-btn-text">Tester le capteur</span>
+            </button>
+            <span class="guard-panel__hint" data-i18n="panelHint">Aperçu interactif</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="features" aria-label="Points clés du dispositif" data-i18n-aria="featuresAria">
+        <article class="feature-card reveal" style="--delay: 280ms;">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L19 6.2V11.8C19 16.4 16 20.1 12 21.5C8 20.1 5 16.4 5 11.8V6.2L12 3Z" stroke="#00E599" stroke-width="1.7" stroke-linejoin="round"/>
+              <rect x="9.5" y="11" width="5" height="4.2" rx="1" stroke="#00E599" stroke-width="1.5"/>
+              <path d="M10.5 11V9.5C10.5 8.7 11.2 8 12 8C12.8 8 13.5 8.7 13.5 9.5V11" stroke="#00E599" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="feature-card__title" data-i18n="feature1Title">Blindage et verrou physique</h2>
+          <p class="feature-card__desc" data-i18n="feature1Desc">
+            Protection du câble et du connecteur de recharge contre la coupe, l'arrachement et le retrait non autorisé.
+          </p>
+        </article>
+
+        <article class="feature-card reveal" style="--delay: 340ms;">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.8 18.2C3 16.3 2 13.8 2 11C2 8.2 3 5.7 4.8 3.8" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M19.2 3.8C21 5.7 22 8.2 22 11C22 13.8 21 16.3 19.2 18.2" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M7.8 15.5C6.7 14.3 6 12.7 6 11C6 9.3 6.7 7.7 7.8 6.5" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M16.2 6.5C17.3 7.7 18 9.3 18 11C18 12.7 17.3 14.3 16.2 15.5" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="12" cy="11" r="2.2" fill="#00E599"/>
+              <path d="M12 13.2V20.5" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="feature-card__title" data-i18n="feature2Title">Alerte instantanée</h2>
+          <p class="feature-card__desc" data-i18n="feature2Desc">
+            Les capteurs de tension, de vibration et de coupure détectent toute tentative de vol en une fraction de seconde.
+          </p>
+        </article>
+
+        <article class="feature-card reveal" style="--delay: 400ms;">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 7V4M13 7V4M5 7H15V11C15 13.8 12.8 16 10 16C7.2 16 5 13.8 5 11V7Z" stroke="#00E599" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 16V18.5C10 19.9 11.1 21 12.5 21H15.5C17.4 21 19 19.4 19 17.5V11.5" stroke="#00E599" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M19 6.5L17 9.8H19.5L18.2 12.5" stroke="#00E599" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="feature-card__title" data-i18n="feature3Title">Bornes privées et publiques</h2>
+          <p class="feature-card__desc" data-i18n="feature3Desc">
+            Compatible avec les bornes murales Wallbox et les stations publiques AC et DC.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer reveal" style="--delay: 440ms;">
+      <p>© <span id="current-year">2026</span> <span data-i18n="footerCopyright">SafeCable — Protection des câbles de recharge</span></p>
+      <p class="site-footer__status" data-i18n="footerStatus">Site en cours de développement</p>
+    </footer>
+  </div>
+</body>
+</html>

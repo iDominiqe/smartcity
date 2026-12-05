@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCable 3D — Интерактивная симуляция защиты кабелей ЭЗС</title>
+  <meta name="description" content="Интерактивная 3D-демонстрация работы системы SafeCable: защитная оплётка кабеля с контрольной цепью, модуль с солнечной панелью и WiFi, и автономная сигнализация на столбе освещения.">
+  <meta name="theme-color" content="#07090D">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo-3d.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin>
+  <script type="module" src="demo-3d.js"></script>
+</head>
+<body>
+  <div id="canvas-wrap" class="canvas-wrap">
+    <canvas id="scene-canvas" aria-label="3D-сцена системы защиты кабелей SafeCable"></canvas>
+  </div>
+
+  <!-- Top Navigation & Tools HUD -->
+  <header class="hud-topbar">
+    <div class="hud-topbar__left">
+      <a href="../index.html" class="hud-back">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Smart-City-Led</span>
+      </a>
+      <a href="index.html" class="hud-back" id="btn-back">
+        <span data-i18n="backHome">На главную</span>
+      </a>
+      <div class="hud-brand">
+        <span class="hud-brand__dot" id="global-status-dot" aria-hidden="true"></span>
+        <span class="hud-brand__name">SafeCable 3D</span>
+        <span class="hud-brand__sub" data-i18n="brandSub">ИНТЕРАКТИВНЫЙ МАКЕТ</span>
+      </div>
+    </div>
+
+    <div class="hud-topbar__right">
+      <button type="button" id="btn-xray" class="hud-tool-btn" aria-pressed="false">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.5 10H13.5M10 7.5V12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="btnXray">Рентген оплётки</span>
+      </button>
+
+      <button type="button" id="btn-schema" class="hud-tool-btn" aria-expanded="false" aria-controls="schema-modal">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="11.5" y="11" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8.5 6.5H14.5V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="btnSchema">2D-схема цепи</span>
+      </button>
+
+      <button type="button" id="btn-sound" class="hud-tool-btn" aria-pressed="false">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3.5 8V12H6.8L11 15.5V4.5L6.8 8H3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M14 7.5C14.8 8.3 15.2 9.1 15.2 10C15.2 10.9 14.8 11.7 14 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="btnSound">Звук</span>
+      </button>
+
+      <div class="lang-switcher" role="group" aria-label="Язык">
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false">BG</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stage Info & Live Telemetry Card -->
+  <aside id="stage-card" class="stage-card" aria-live="polite">
+    <div class="stage-card__top">
+      <span id="stage-counter" class="stage-counter">ЭТАП 01 / 05</span>
+      <span id="stage-pill" class="stage-pill">ОХРАНА</span>
+    </div>
+    <h1 id="stage-title" class="stage-card__title">Площадка на 5 зарядных боксов</h1>
+    <p id="stage-desc" class="stage-card__desc">
+      Пять коммерческих ЭЗС на парковке рядом со столбами освещения. На центральном столбе закреплена автономная сирена с солнечной панелью и GSM.
+    </p>
+
+    <div class="telemetry-mini">
+      <div class="t-row">
+        <span class="t-label" data-i18n="lblLoop">ОПЛЁТКА И ЦЕПЬ</span>
+        <span id="val-loop" class="t-val">ГОТОВО К МОНТАЖУ</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label" data-i18n="lblBoard">МОДУЛЬ НА КАБЕЛЕ</span>
+        <span id="val-board" class="t-val">Solar 5V + LiPo 3.7V</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label" data-i18n="lblWifi">РАДИОКАНАЛ WI-FI</span>
+        <span id="val-wifi" class="t-val">ОЖИДАНИЕ</span>
+      </div>
+      <div class="t-row">
+        <span class="t-label" data-i18n="lblPole">СИРЕНА НА СТОЛБЕ</span>
+        <span id="val-pole" class="t-val">ДЕЖУРНЫЙ РЕЖИМ</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Timeline & Action Controls -->
+  <footer class="hud-bottom">
+    <div class="timeline-bar" role="tablist" aria-label="Этапы демонстрации">
+      <button type="button" class="step-btn is-active" data-stage="0" role="tab" aria-selected="true">
+        <span class="step-num">01</span>
+        <span class="step-txt" data-i18n="step1">5 боксов и столбы</span>
+      </button>
+      <button type="button" class="step-btn" data-stage="1" role="tab" aria-selected="false">
+        <span class="step-num">02</span>
+        <span class="step-txt" data-i18n="step2">Монтаж оплётки</span>
+      </button>
+      <button type="button" class="step-btn" data-stage="2" role="tab" aria-selected="false">
+        <span class="step-num">03</span>
+        <span class="step-txt" data-i18n="step3">Замкнутая цепь</span>
+      </button>
+      <button type="button" class="step-btn" data-stage="3" role="tab" aria-selected="false">
+        <span class="step-num">04</span>
+        <span class="step-txt" data-i18n="step4">Обрыв цепи</span>
+      </button>
+      <button type="button" class="step-btn" data-stage="4" role="tab" aria-selected="false">
+        <span class="step-num">05</span>
+        <span class="step-txt" data-i18n="step5">Тревога на столбе</span>
+      </button>
+    </div>
+
+    <div class="playback-bar">
+      <div class="playback-actions">
+        <button type="button" id="btn-autoplay" class="action-btn action-btn--primary" aria-pressed="false">
+          <span id="autoplay-icon">▶</span>
+          <span id="autoplay-label" data-i18n="btnAutoplay">Авто-показ</span>
+        </button>
+        <button type="button" id="btn-trigger-alarm" class="action-btn action-btn--alert">
+          <span>⚡</span>
+          <span id="alarm-btn-label" data-i18n="btnTriggerAlarm">Симуляция перерезания</span>
+        </button>
+      </div>
+      <div class="camera-hint" data-i18n="cameraHint">
+        Вращение: ЛКМ • Зум: колесо • Панорама: ПКМ
+      </div>
+    </div>
+  </footer>
+
+  <!-- 2D Electronic Schematic Modal (synced with 3D state) -->
+  <div id="schema-modal" class="schema-modal" hidden role="dialog" aria-modal="true" aria-labelledby="schema-title">
+    <div class="schema-dialog">
+      <div class="schema-dialog__head">
+        <div>
+          <span class="schema-eyebrow" data-i18n="schemaEyebrow">ЭЛЕКТРИЧЕСКАЯ ЛОГИКА</span>
+          <h2 id="schema-title" class="schema-title" data-i18n="schemaTitle">Схема работы контура защиты SafeCable</h2>
+        </div>
+        <button type="button" id="btn-close-schema" class="schema-close" aria-label="Закрыть схему">✕</button>
+      </div>
+
+      <div id="schema-svg-wrap" class="schema-svg-wrap">
+        <svg viewBox="0 0 880 390" fill="none" class="schema-svg" role="img" aria-label="Схема питания от солнечной панели, платы с WiFi и реле, замкнутого/разомкнутого шлейфа в оплётке и уличной сирены">
+          <!-- STATE 1 -->
+          <text x="440" y="26" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">STATE 1: CLOSED LOOP — STANDBY</text>
+          <g id="schema-state-1" class="schema-state is-active">
+            <rect x="20" y="40" width="840" height="145" rx="14" fill="rgba(0,229,153,0.05)" stroke="rgba(0,229,153,0.28)"/>
+            <!-- Solar 5V -->
+            <rect x="44" y="68" width="68" height="68" rx="6" fill="#172A4A" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M44 90H112M44 114H112M66 68V136M90 68V136" stroke="#38BDF8" stroke-opacity="0.45"/>
+            <text x="78" y="154" text-anchor="middle" fill="#94A3B8" font-family="Manrope, sans-serif" font-size="11">Solar 5V/3.6V</text>
+            <!-- LiPo -->
+            <rect x="148" y="92" width="38" height="50" rx="5" fill="#FACC15" fill-opacity="0.22" stroke="#FACC15" stroke-width="1.4"/>
+            <text x="167" y="121" text-anchor="middle" fill="#FDE047" font-family="JetBrains Mono, monospace" font-size="10">3.7V</text>
+            <text x="167" y="158" text-anchor="middle" fill="#94A3B8" font-family="Manrope, sans-serif" font-size="10">LiPo Battery</text>
+            <!-- Wires to PCB -->
+            <path d="M112 96H222M112 108H148M186 116H222" stroke="#EF4444" stroke-width="2"/>
+            <!-- PCB + WiFi + Relay -->
+            <rect x="222" y="72" width="168" height="82" rx="8" fill="#115E38" stroke="#00E599" stroke-width="1.5"/>
+            <rect x="242" y="48" width="52" height="50" rx="5" fill="#1E293B" stroke="#64748B"/>
+            <text x="268" y="78" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">WiFi</text>
+            <rect x="316" y="84" width="54" height="52" rx="5" fill="#2563EB" stroke="#93C5FD"/>
+            <text x="343" y="114" text-anchor="middle" fill="#EFF6FF" font-family="JetBrains Mono, monospace" font-size="11">Relay</text>
+            <text x="306" y="172" text-anchor="middle" fill="#94A3B8" font-family="Manrope, sans-serif" font-size="11">Electronic Board</text>
+            <!-- Closed Loop -->
+            <path d="M390 98H445C452 98 456 80 468 80H780C794 80 802 88 802 102V122C802 136 794 144 780 144H468C456 144 452 126 445 126H390" stroke="#00E599" stroke-width="2.5"/>
+            <circle cx="575" cy="112" r="14" fill="#00E599"/>
+            <path d="M569 112L573.5 116.5L582 107.5" stroke="#04140E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="645" y="116" fill="#00E599" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">CLOSED LOOP — OK</text>
+          </g>
+
+          <!-- STATE 2 -->
+          <text x="440" y="214" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">STATE 2: OPEN LOOP — ALERT</text>
+          <g id="schema-state-2" class="schema-state">
+            <rect x="20" y="226" width="840" height="148" rx="14" fill="rgba(255,59,63,0.05)" stroke="rgba(255,59,63,0.28)"/>
+            <!-- Solar + LiPo -->
+            <rect x="44" y="254" width="68" height="68" rx="6" fill="#172A4A" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M44 276H112M44 300H112M66 254V322M90 254V322" stroke="#38BDF8" stroke-opacity="0.45"/>
+            <rect x="148" y="278" width="38" height="50" rx="5" fill="#FACC15" fill-opacity="0.22" stroke="#FACC15" stroke-width="1.4"/>
+            <text x="167" y="307" text-anchor="middle" fill="#FDE047" font-family="JetBrains Mono, monospace" font-size="10">3.7V</text>
+            <path d="M112 282H222M112 294H148M186 302H222" stroke="#EF4444" stroke-width="2"/>
+            <!-- PCB -->
+            <rect x="222" y="258" width="168" height="82" rx="8" fill="#115E38" stroke="#FF4D4F" stroke-width="1.5"/>
+            <rect x="242" y="234" width="52" height="50" rx="5" fill="#1E293B" stroke="#38BDF8"/>
+            <text x="268" y="264" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">WiFi</text>
+            <rect x="316" y="270" width="54" height="52" rx="5" fill="#2563EB" stroke="#93C5FD"/>
+            <text x="343" y="300" text-anchor="middle" fill="#EFF6FF" font-family="JetBrains Mono, monospace" font-size="11">Relay</text>
+            <!-- Broken Loop -->
+            <path d="M390 288H466M480 280L492 296M492 280L480 296" stroke="#FF4D4F" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="458" y="324" text-anchor="middle" fill="#FF8082" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">OPEN LOOP</text>
+            <!-- WiFi arcs -->
+            <path d="M518 258C536 250 536 284 518 276M540 248C566 236 566 296 540 284M565 238C600 222 600 310 565 294" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+            <text x="558" y="324" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="11">WiFi Signal</text>
+            <!-- Pole Outdoor Alarm -->
+            <rect x="642" y="246" width="54" height="20" rx="3" fill="#1E3A5F" stroke="#38BDF8"/>
+            <line x1="712" y1="268" x2="712" y2="232" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="712" cy="232" r="4" fill="#38BDF8"/>
+            <text x="778" y="244" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">GSM</text>
+            <rect x="634" y="268" width="90" height="84" rx="10" fill="#1E293B" stroke="#64748B" stroke-width="1.6"/>
+            <circle cx="679" cy="294" r="14" fill="#FF3B3F" fill-opacity="0.28" stroke="#FF3B3F" stroke-width="2"/>
+            <circle cx="679" cy="294" r="6" fill="#FF3B3F"/>
+            <circle cx="679" cy="330" r="13" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+            <circle cx="679" cy="330" r="5" fill="#475569"/>
+            <text x="776" y="298" fill="#FCA5A5" font-family="Manrope, sans-serif" font-size="11">Light Strobe</text>
+            <text x="776" y="334" fill="#FCA5A5" font-family="Manrope, sans-serif" font-size="11">Siren 110 dB</text>
+            <text x="679" y="366" text-anchor="middle" fill="#CBD5E1" font-family="Manrope, sans-serif" font-size="11">Autonomous Pole Alarm</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
